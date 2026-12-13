@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSC · Lácteos Ribera Caribe S.A.S.</title>
+<meta name="description" content="Balanced Scorecard 2027 de Lácteos Ribera Caribe S.A.S.: direccionamiento, DOFA, perspectivas, cuadro de mando, dashboard e informe ejecutivo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230B4F7C'/%3E%3Cpath d='M32 12c6 9 12 16 12 23a12 12 0 0 1-24 0c0-7 6-14 12-23z' fill='%23fff'/%3E%3C/svg%3E">
+<!-- Librerías por CDN: Chart.js (gráficas) y SheetJS (exportar a Excel) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<style>
+/* ============================================================
+   IDENTIDAD VISUAL – Lácteos Ribera Caribe
+   Azul Caribe (marca), turquesa (mar), arena (fondo), sol (acento)
+   ============================================================ */
+:root{
+  --azul:#0B4F7C; --azul-osc:#073A5C; --turquesa:#1FA5A0; --arena:#F7F2E8; --sol:#F2B134;
+  --texto:#1D2B36; --texto2:#55636E; --borde:#DCD5C7; --blanco:#fff;
+  --verde:#2E9E5B; --amarillo:#E8B321; --rojo:#D64545; --gris:#9AA5AE;
+  --radio:12px; --sombra:0 2px 10px rgba(11,79,124,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--texto);background:var(--arena);font-size:15px;line-height:1.45}
+h1,h2,h3,h4{color:var(--azul);margin:.2em 0 .5em;line-height:1.2}
+h2{font-size:1.45rem} h3{font-size:1.1rem}
+a{color:var(--azul)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:6px 8px;background:#fff;width:100%}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--turquesa);outline-offset:0;border-color:var(--turquesa)}
+.invalido{border-color:var(--rojo)!important;background:#FDECEC!important}
+
+/* ---------- Encabezado ---------- */
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--azul);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar .marca{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.topbar .marca small{display:block;font-weight:400;opacity:.8;font-size:.75rem}
+.topbar .espacio{flex:1}
+.btn{border:0;border-radius:8px;padding:8px 12px;background:var(--turquesa);color:#fff;font-weight:600;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn.sec{background:#fff;color:var(--azul);border:1px solid var(--borde)}
+.btn.sol{background:var(--sol);color:#3b2a00}
+.btn.peligro{background:var(--rojo)}
+.btn.chico{padding:5px 9px;font-size:.85rem}
+.btn-alertas{white-space:nowrap;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:7px 10px}
+.btn-alertas.hay{background:var(--sol);color:#3b2a00;border-color:var(--sol)}
+.hamb{display:none;background:transparent;border:0;color:#fff;font-size:1.5rem;padding:2px 6px}
+.guardado{font-size:.75rem;opacity:.85}
+
+/* ---------- Distribución ---------- */
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 56px)}
+nav.menu{background:#fff;border-right:1px solid var(--borde);padding:12px 8px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
+nav.menu a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--texto);font-weight:500}
+nav.menu a:hover{background:var(--arena)}
+nav.menu a.activo{background:var(--azul);color:#fff}
+nav.menu .grupo{font-size:.72rem;text-transform:uppercase;color:var(--texto2);margin:12px 10px 4px;letter-spacing:.6px}
+main{padding:20px clamp(12px,3vw,32px) 60px;min-width:0}
+section.modulo{display:none;max-width:1250px}
+section.modulo.visible{display:block}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:16px;box-shadow:var(--sombra);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.campo{margin-bottom:12px}
+.campo label{display:block;font-weight:600;font-size:.85rem;color:var(--texto2);margin-bottom:4px}
+.ayuda{font-size:.82rem;color:var(--texto2)}
+.aviso{background:#FFF6DD;border:1px solid #F0D58A;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.9rem}
+.aviso.error{background:#FDECEC;border-color:#F2B8B8}
+.aviso.ok{background:#E8F6EE;border-color:#A9DDBE}
+.etiqueta-prueba{display:inline-block;background:var(--sol);color:#3b2a00;font-weight:700;border-radius:6px;padding:1px 7px;font-size:.75rem}
+
+/* ---------- Tablas ---------- */
+.tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--borde);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:7px 8px;border-bottom:1px solid #EEE8DC;text-align:left;vertical-align:top}
+th{background:#EEF4F8;color:var(--azul-osc);font-weight:700;position:sticky;top:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;background:#F4F8FB}
+tr.cab td{font-weight:700;background:#F9F6EF;color:var(--azul)}
+td input,td select,td textarea{min-width:80px;padding:5px 6px;font-size:.86rem}
+td input.n{text-align:right;min-width:95px}
+
+/* ---------- Semáforos ---------- */
+.sem{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.8rem;padding:3px 9px;border-radius:20px;color:#fff;white-space:nowrap}
+.sem::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;opacity:.9}
+.sem-verde{background:var(--verde)} .sem-amarillo{background:var(--amarillo);color:#3b2a00} .sem-amarillo::before{background:#3b2a00}
+.sem-rojo{background:var(--rojo)} .sem-gris{background:var(--gris)}
+.borde-verde{border-top:6px solid var(--verde)!important} .borde-amarillo{border-top:6px solid var(--amarillo)!important}
+.borde-rojo{border-top:6px solid var(--rojo)!important} .borde-gris{border-top:6px solid var(--gris)!important}
+
+/* ---------- Tarjetas KPI ---------- */
+.kpi{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:14px;box-shadow:var(--sombra);cursor:default}
+.kpi .tit{font-size:.82rem;color:var(--texto2);font-weight:600}
+.kpi .val{font-size:2rem;font-weight:800;color:var(--azul);line-height:1.1;margin:4px 0}
+.kpi .sub{font-size:.8rem;color:var(--texto2)}
+.kpi.global{background:linear-gradient(135deg,var(--azul),var(--azul-osc));color:#fff;border:0}
+.kpi.global .tit,.kpi.global .sub{color:#d7e6f1} .kpi.global .val{color:#fff;font-size:2.6rem}
+.kpi.sel{outline:3px solid var(--turquesa)}
+.chart-box{position:relative;height:320px}
+.chart-box.alto{height:380px}
+
+/* ---------- Portada ---------- */
+.hero{display:flex;gap:22px;align-items:center;background:linear-gradient(120deg,var(--azul) 0%,#0F6EA8 55%,var(--turquesa) 100%);color:#fff;border-radius:18px;padding:28px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(1.5rem,3.5vw,2.3rem);margin:0}
+.hero p{margin:.4em 0 0;opacity:.92}
+.hero .ola{position:absolute;right:-40px;bottom:-30px;width:320px;opacity:.15}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 12px}
+.chip b{display:block;font-size:1.2rem}
+
+/* ---------- Pestañas ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--borde);background:#fff;border-radius:20px;padding:7px 14px;font-weight:600;color:var(--azul)}
+.tabs button.activo{background:var(--azul);color:#fff;border-color:var(--azul)}
+
+/* ---------- DOFA ---------- */
+.dofa{display:grid;grid-template-columns:170px 1fr 1fr;gap:8px}
+.dofa .c{border-radius:10px;padding:10px;border:1px solid var(--borde);background:#fff}
+.dofa .c h4{margin:0 0 6px}
+.dofa .F{background:#E8F6EE}.dofa .D{background:#FDECEC}.dofa .O{background:#E6F3FA}.dofa .A{background:#FFF3DC}
+.dofa .cruce{background:#F7F7FB}
+.contador{font-size:.75rem;font-weight:700}
+.contador.mal{color:var(--rojo)} .contador.bien{color:var(--verde)}
+
+/* ---------- Fichas ---------- */
+.ficha{border-left:6px solid var(--azul)}
+.ficha .meta{font-size:.85rem;color:var(--texto2);margin-bottom:8px}
+
+/* ---------- Mapa causa-efecto ---------- */
+.mapa svg{width:100%;height:auto;background:#fff;border-radius:12px;border:1px solid var(--borde)}
+
+/* ---------- Panel de alertas y avisos flotantes ---------- */
+#panelAlertas{position:fixed;right:12px;top:64px;width:min(440px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--borde);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:50;padding:14px;display:none}
+#panelAlertas.abierto{display:block}
+#panelAlertas li{margin-bottom:6px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--azul-osc);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+#toast.ver{opacity:1}
+.oculto{display:none!important}
+#zonaRender{position:absolute;left:-10000px;top:0;width:900px;visibility:hidden}
+
+/* ---------- Informe ---------- */
+#informe .hoja{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:28px;margin-bottom:16px}
+#informe .portada-inf{text-align:center;padding:50px 20px;border-top:10px solid var(--azul)}
+#informe .portada-inf h1{font-size:2rem}
+#informe img{max-width:100%;height:auto;display:block;margin:8px auto}
+#informe h2{border-bottom:3px solid var(--turquesa);padding-bottom:4px}
+
+/* ---------- Celular ---------- */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.menu{position:fixed;left:0;top:56px;width:250px;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:4px 0 20px rgba(0,0,0,.15)}
+  nav.menu.abierto{transform:none}
+  .hamb{display:block}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dofa{grid-template-columns:1fr}
+  .topbar .marca small{display:none}
+  .ocultar-movil{display:none}
+  .hero{flex-direction:column;text-align:center}
+}
+@media (max-width:520px){ .grid4{grid-template-columns:1fr} .kpi .val{font-size:1.7rem} }
+
+/* ---------- Impresión: solo el informe ---------- */
+@media print{
+  body{background:#fff;font-size:11pt}
+  .topbar,nav.menu,#panelAlertas,#toast,.no-print{display:none!important}
+  .layout{display:block}
+  main{padding:0}
+  section.modulo{display:none!important}
+  section#informe{display:block!important;max-width:none}
+  #informe .hoja{border:0;border-radius:0;padding:0 0 10px;margin:0;page-break-after:always;break-after:page}
+  #informe .hoja:last-child{page-break-after:auto}
+  .tabla-wrap{border:0;overflow:visible}
+  th{position:static}
+  tr,img{page-break-inside:avoid;break-inside:avoid}
+  .sem{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,tr.total td,.dofa .c{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="hamb" data-action="menu" aria-label="Abrir menú">☰</button>
+  <div class="marca">
+    <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M32 10c6 9 12 16 12 23a12 12 0 0 1-24 0c0-7 6-14 12-23z" fill="#0B4F7C"/><path d="M4 42c7-4 13-4 19 0s12 4 18 0 12-4 19 0v2a30 30 0 0 1-56 0z" fill="#1FA5A0"/></svg>
+    <div>Lácteos Ribera Caribe<small>Balanced Scorecard 2027</small></div>
+  </div>
+  <div class="espacio"></div>
+  <span class="guardado ocultar-movil" id="estadoGuardado"></span>
+  <button class="btn-alertas" id="btnAlertas" data-action="alertas" title="Validaciones">⚠ 0</button>
+  <button class="btn sol ocultar-movil" data-action="precargar">Precargar datos del caso</button>
+  <button class="btn" data-action="informe">Generar informe</button>
+</header>
+
+<div id="panelAlertas" role="dialog" aria-label="Alertas de validación">
+  <div class="fila" style="justify-content:space-between"><h3 style="margin:0">Alertas de validación</h3><button class="btn sec chico" data-action="alertas">Cerrar</button></div>
+  <div id="listaAlertas"></div>
+</div>
+
+<div class="layout">
+<nav class="menu" id="menu">
+  <div class="grupo">Inicio</div>
+  <a href="#portada" data-sec="portada">🏠 Portada</a>
+  <a href="#dashboard" data-sec="dashboard">📊 Dashboard</a>
+  <div class="grupo">Estrategia</div>
+  <a href="#direccionamiento" data-sec="direccionamiento">🧭 Direccionamiento</a>
+  <a href="#dofa" data-sec="dofa">🔀 DOFA</a>
+  <a href="#financiera" data-sec="financiera">💰 Información financiera</a>
+  <div class="grupo">Balanced Scorecard</div>
+  <a href="#perspectivas" data-sec="perspectivas">🎯 Perspectivas</a>
+  <a href="#cuadro" data-sec="cuadro">🚦 Cuadro de mando</a>
+  <a href="#fichas" data-sec="fichas">🗂️ Fichas de indicadores</a>
+  <a href="#tendencias" data-sec="tendencias">📈 Tendencias</a>
+  <a href="#mapa" data-sec="mapa">🗺️ Mapa causa-efecto</a>
+  <a href="#plan" data-sec="plan">🛠️ Plan de acción</a>
+  <div class="grupo">Herramientas</div>
+  <a href="#datos" data-sec="datos">💾 Datos (JSON, CSV, Excel)</a>
+  <a href="#informe" data-sec="informe">📄 Informe ejecutivo</a>
+</nav>
+
+<main>
+  <section class="modulo" id="portada"></section>
+  <section class="modulo" id="dashboard"></section>
+  <section class="modulo" id="direccionamiento"></section>
+  <section class="modulo" id="dofa"></section>
+  <section class="modulo" id="financiera"></section>
+  <section class="modulo" id="perspectivas"></section>
+  <section class="modulo" id="cuadro"></section>
+  <section class="modulo" id="fichas"></section>
+  <section class="modulo" id="tendencias"></section>
+  <section class="modulo" id="mapa"></section>
+  <section class="modulo" id="plan"></section>
+  <section class="modulo" id="datos"></section>
+  <section class="modulo" id="informe"></section>
+</main>
+</div>
+
+<input type="file" id="fileJson" accept=".json,application/json" class="oculto">
+<input type="file" id="fileCsv" accept=".csv,text/csv,text/plain" class="oculto">
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="zonaRender" aria-hidden="true"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   1. CONSTANTES Y UTILIDADES
+   ===================================================================== */
+const LS_KEY = 'bsc_lacteos_ribera_v1';
+const PERSP = [
+  {id:'F', nombre:'Financiera', color:'#0B4F7C', peso:35},
+  {id:'C', nombre:'Cliente', color:'#1FA5A0', peso:30},
+  {id:'P', nombre:'Procesos internos', color:'#E08A1E', peso:20},
+  {id:'A', nombre:'Aprendizaje y crecimiento', color:'#7A5AA6', peso:15}
+];
+const SEM_COLOR = {verde:'#2E9E5B', amarillo:'#E8B321', rojo:'#D64545', gris:'#9AA5AE'};
+const SEM_TXT = {verde:'Verde', amarillo:'Amarillo', rojo:'Rojo', gris:'Sin dato'};
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* Convierte texto a número aceptando formato colombiano (1.750,5) o con punto decimal (1750.5).
+   Devuelve NaN si el valor no es numérico. */
+function parseNum(x){
+  if (typeof x === 'number') return x;
+  if (x === null || x === undefined) return NaN;
+  let s = String(x).trim().replace(/\s|\$|%/g, '');
+  if (s === '') return NaN;
+  const c = s.includes(','), d = s.includes('.');
+  if (c && d){
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g,'').replace(',', '.');
+    else s = s.replace(/,/g, '');
+  } else if (c){
+    s = /^-?\d{1,3}(,\d{3}){2,}$/.test(s) ? s.replace(/,/g,'') : s.replace(',', '.');
+  } else if (d){
+    if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  }
+  return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+}
+const esNum = v => isFinite(parseNum(v));
+function fmt(v, dec=2){
+  const n = parseNum(v);
+  if (!isFinite(n)) return '—';
+  return new Intl.NumberFormat('es-CO', {minimumFractionDigits:dec, maximumFractionDigits:dec}).format(n);
+}
+function fmtVal(v, unidad){
+  const n = parseNum(v);
+  if (!isFinite(n)) return '—';
+  if (unidad === '%') return fmt(n, 2) + ' %';
+  if (unidad === '$') return '$ ' + fmt(n, Number.isInteger(n) ? 0 : 2);
+  return fmt(n, Number.isInteger(n) ? 0 : 2) + (unidad ? ' ' + unidad : '');
+}
+const pesos = v => isFinite(parseNum(v)) ? '$ ' + fmt(v, 0) : '—';
+const millones = v => isFinite(parseNum(v)) ? '$ ' + fmt(parseNum(v)/1e6, 1) + ' M' : '—';
+function inputVal(v){
+  if (typeof v === 'number') return new Intl.NumberFormat('es-CO', {maximumFractionDigits:4}).format(v);
+  return v ?? '';
+}
+function getPath(o, p){ return p.split('.').reduce((a,k) => a == null ? undefined : a[k], o); }
+function setPath(o, p, v){
+  const ks = p.split('.'); let a = o;
+  for (let i = 0; i < ks.length - 1; i++){ if (a[ks[i]] == null) a[ks[i]] = {}; a = a[ks[i]]; }
+  a[ks[ks.length - 1]] = v;
+}
+function hoy(){ return new Date().toISOString().slice(0,10); }
+
+/* Generadores de campos de formulario enlazados al estado por data-path */
+function inp(path, val, o={}){
+  const num = !!o.num;
+  const invalid = num && val !== '' && val != null && !esNum(val);
+  return `<input data-path="${path}" data-type="${num ? 'num' : 'text'}" class="${o.cls||''}${num ? ' n' : ''}${invalid ? ' invalido' : ''}"
+    value="${esc(num ? inputVal(val) : (val ?? ''))}" placeholder="${esc(o.ph||'')}" ${num ? 'inputmode="decimal"' : ''} aria-label="${esc(o.label||path)}">`;
+}
+function ta(path, val, o={}){
+  const lines = !!o.lines;
+  const txt = lines ? (val || []).join('\n') : (val ?? '');
+  return `<textarea data-path="${path}" data-type="${lines ? 'lines' : 'text'}" rows="${o.rows||3}" placeholder="${esc(o.ph||'')}" aria-label="${esc(o.label||path)}">${esc(txt)}</textarea>`;
+}
+function sel(path, val, opciones, o={}){
+  return `<select data-path="${path}" data-type="text" aria-label="${esc(o.label||path)}">${
+    opciones.map(([v,t]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+}
+const pill = s => `<span class="sem sem-${s}">${SEM_TXT[s]}</span>`;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('ver');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('ver'), 3200);
+}
+function descargar(nombre, contenido, tipo){
+  const blob = contenido instanceof Blob ? contenido : new Blob([contenido], {type:tipo});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* =====================================================================
+   2. ESTRUCTURA DE DATOS (estado)
+   ===================================================================== */
+function objetivoVacio(id){
+  return {id, objetivo:'', meta:'', indicador:'', unidad:'%', sentido:'mas', ideal:'', actual:'', peso:'',
+    verde:90, amarillo:70, hist:{'2024':'', '2025':''},
+    ficha:{proposito:'', formula:'', frecuencia:'Mensual', fuente:'', responsable:'', accion:'', observaciones:''}};
+}
+function estadoVacio(){
+  return {
+    version:1, precargado:false,
+    empresa:{nombre:'Lácteos Ribera Caribe S.A.S.', grupo:'', integrantes:'', fecha:hoy()},
+    direccionamiento:{mision:'', vision:'', valores:[], metas:[], politicas:[]},
+    dofa:{F:[], D:[], O:[], A:[], FO:[], FA:[], DO:[], DA:[]},
+    financiera:{anios:['2026','2025','2024'], v:{}},
+    perspectivas: PERSP.map(p => ({id:p.id, nombre:p.nombre, peso:p.peso, general:'', justificacion:'', verde:80, amarillo:60,
+      objetivos:[1,2,3].map(n => objetivoVacio(p.id + n))})),
+    global:{verde:80, amarillo:60},
+    relaciones:[],
+    series:{origen:'', prueba:false, meses:[], valores:{}},
+    plan:[], presupuesto:450000000, hallazgos:''
+  };
+}
+/* Completa un estado importado con los campos que le falten */
+function normalizar(d){
+  const base = estadoVacio();
+  const r = Object.assign(base, d || {});
+  r.empresa = Object.assign(estadoVacio().empresa, r.empresa || {});
+  r.direccionamiento = Object.assign(estadoVacio().direccionamiento, r.direccionamiento || {});
+  r.dofa = Object.assign(estadoVacio().dofa, r.dofa || {});
+  r.financiera = Object.assign(estadoVacio().financiera, r.financiera || {});
+  r.global = Object.assign({verde:80, amarillo:60}, r.global || {});
+  r.series = Object.assign({origen:'', prueba:false, meses:[], valores:{}}, r.series || {});
+  if (!Array.isArray(r.perspectivas) || r.perspectivas.length !== 4) r.perspectivas = estadoVacio().perspectivas;
+  r.perspectivas.forEach((p, i) => {
+    Object.assign(p, Object.assign({id:PERSP[i].id, nombre:PERSP[i].nombre, peso:PERSP[i].peso, general:'', justificacion:'', verde:80, amarillo:60}, p));
+    if (!Array.isArray(p.objetivos)) p.objetivos = [];
+    while (p.objetivos.length < 3) p.objetivos.push(objetivoVacio(p.id + (p.objetivos.length + 1)));
+    p.objetivos = p.objetivos.slice(0,3).map((o, j) => {
+      const v = objetivoVacio(p.id + (j+1));
+      const n = Object.assign(v, o); n.id = p.id + (j+1);
+      n.hist = Object.assign({'2024':'', '2025':''}, o.hist || {});
+      n.ficha = Object.assign(objetivoVacio('x').ficha, o.ficha || {});
+      return n;
+    });
+  });
+  ['relaciones','plan'].forEach(k => { if (!Array.isArray(r[k])) r[k] = []; });
+  return r;
+}
+
+/* =====================================================================
+   3. DATOS DEL CASO (botón «Precargar datos del caso»)
+   Cifras tomadas del caso Lácteos Ribera Caribe S.A.S. Los textos de
+   misión, visión, DOFA, fichas y el plan de acción son una PROPUESTA
+   del equipo que se puede ajustar.
+   ===================================================================== */
+const SERIE_PRUEBA = {"meses":["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06","2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"],
+ "valores":{"F1":[1.33,1.67,1.72,2.01,2.23,2.57,2.51,2.67,2.98,3.04,3.34,3.3],"F2":[7.45,7.31,7.05,6.56,6.21,6.0,5.96,5.82,5.35,5.3,5.07,4.91],"F3":[1844,1840,1824,1823,1811,1810,1797,1792,1784,1778,1782,1771],"C1":[82.4,83.1,85.3,85.3,86.4,87.6,87.7,88.2,90.3,90.8,91.8,92.2],"C2":[79.5,80.5,81.1,82.2,83.3,83.9,84.0,84.6,86.1,86.7,87.0,87.2],"C3":[9.2,10.1,10.6,10.9,11.3,11.9,12.0,12.6,12.7,12.9,13.4,13.6],"P1":[4.23,3.94,3.91,3.7,3.6,3.58,3.42,3.25,3.23,3.01,3.0,2.88],"P2":[60.0,60.9,63.1,64.3,64.9,65.4,67.5,67.1,68.8,69.5,70.9,72.3],"P3":[37,36,33,30,28,29,25,25,22,19,18,17],"A1":[49.7,53.8,61.4,60.3,64.8,67.2,73.0,78.2,77.4,82.3,86.6,87.9],"A2":[26.9,26.4,26.1,25.2,22.8,23.1,22.6,21.5,20.4,19.3,18.3,18.4],"A3":[45,50,57,60,61,68,71,71,77,84,84,85]}};
+
+function datosCaso(){
+  const S0 = estadoVacio();
+  S0.precargado = true;
+  S0.empresa.nombre = 'Lácteos Ribera Caribe S.A.S.';
+  S0.empresa.integrantes = 'Mayerlis Barreto\nValeria García\nJesith Pabon\nMileydis Salazar';
+  S0.direccionamiento = {
+    mision: 'Somos una empresa láctea del Atlántico que alimenta a la familia caribeña con productos frescos, nutritivos y a un precio justo, elaborados con leche que compramos a ganaderos de la región y entregados a tiempo a cada tienda, supermercado e institución que confía en nosotros.',
+    vision: 'En 2030 seremos la marca láctea preferida del Caribe colombiano, con presencia en Atlántico, Bolívar y Magdalena, reconocida por la frescura de sus productos y la calidad de su línea saludable Ribera Natural, con una rentabilidad que asegure el futuro de la empresa, de sus trabajadores y de sus ganaderos.',
+    valores: [
+      'Honestidad: cumplimos lo que prometemos al ganadero, al cliente y al trabajador.',
+      'Frescura: ningún producto llega a la mesa sin la calidad y la cadena de frío que nos identifican.',
+      'Respeto por el ganadero: precio justo y pago cumplido cada 15 días.',
+      'Cercanía con el tendero: visita, crédito y servicio de confianza.',
+      'Trabajo en equipo: todas las áreas miden lo mismo y responden por el resultado.'
+    ],
+    metas: [
+      'Recuperar en 2027 un margen neto de al menos 4 % y una rentabilidad del patrimonio de al menos 10 %.',
+      'Bajar el costo por unidad a $1.750 y las devoluciones a menos del 4 % de las ventas brutas en 2027.',
+      'Entregar completos y a tiempo el 95 % de los pedidos y retener al menos el 90 % de los clientes.',
+      'Llevar la línea Ribera Natural al 15 % de las ventas brutas y abrir Bolívar y Magdalena antes de 2030.',
+      'Reducir la merma de leche al 2,5 % y las rupturas de cadena de frío a máximo 10 al año.',
+      'Bajar la rotación de personal al 15 % y tener al 100 % de los operarios con BPM vigente.'
+    ],
+    politicas: [
+      'Calidad: ningún producto sale de la planta sin la liberación del laboratorio de calidad.',
+      'Ganaderos: al ganadero se le paga cada 15 días, sin excepción.',
+      'Crédito: máximo 15 días a tiendas, 60 días a supermercados y 90 días a clientes institucionales.',
+      'Precios: se mantienen por debajo de los de las marcas nacionales.',
+      'Personas: la empresa no despide personal para reducir costos; reubica y capacita.',
+      'Ambiente: los vertimientos se reducen cada año, como lo pide la autoridad ambiental.'
+    ]
+  };
+  S0.dofa = {
+    F: [
+      'El 72 % de los tenderos califica bien la frescura de Ribera Caribe cuando el producto llega a tiempo (secc. 4).',
+      'La línea Ribera Natural tiene el mayor margen de contribución (46 %) y no lleva sellos de advertencia (secc. 1 y 2).',
+      'Capacidad instalada de 8.000 litros diarios con línea de envasado nueva; en 2026 se usó el 80 % (secc. 1).',
+      'Red de 64 ganaderos proveedores de la región con pago cada 15 días (secc. 1 y 8).',
+      'Precios entre 4 % y 8 % por debajo de las marcas nacionales (secc. 4).',
+      'Presencia en tres canales: tiendas 57 %, supermercados 26 % e institucional 17 % de las ventas (secc. 1).'
+    ],
+    D: [
+      'El margen neto cayó de 5,3 % (2024) a 1,2 % (2026) y la rentabilidad del patrimonio de 13,8 % a 3,3 % (secc. 2 y 3).',
+      'Las devoluciones llegan al 7,9 % de las ventas brutas; el 61 % es por vencimiento (secc. 2 y 4).',
+      'Solo el 81 % de los pedidos llega completo y a tiempo; hubo 41 rupturas de cadena de frío y 3 de 9 camiones tienen el frío dañado (secc. 2 y 5).',
+      'Merma de leche de 4,3 %, OEE de 58 % y solo 110 de 180 mantenimientos preventivos ejecutados (secc. 5).',
+      'Rotación de personal de 29 %, 38 % de operarios con BPM vigente y 11 de 24 capacitaciones ejecutadas (secc. 6).',
+      'Sin misión, visión ni tablero; pedidos en papel, sin CRM ni plan maestro de producción, y comisiones por volumen (secc. 1 y 6).'
+    ],
+    O: [
+      'El 41 % de los hogares compra leche deslactosada y los consumidores pagarían entre 10 % y 15 % más por productos sin azúcar añadida o altos en proteína (secc. 4 y 7).',
+      'Dos cadenas de supermercados de Bolívar y Magdalena pidieron cotización de la línea premium; Cartagena y Santa Marta están a menos de tres horas (secc. 7).',
+      'Crecen los pedidos por WhatsApp y aplicaciones de domicilio en los estratos 3 a 5 (secc. 4 y 7).',
+      'Hay tecnologías probadas para convertir el lactosuero en bebidas y concentrados de proteína, y crédito de fomento para modernización (secc. 7).',
+      'Los compradores institucionales licitan y premian la trazabilidad de lotes y las certificaciones sanitarias (secc. 7).'
+    ],
+    A: [
+      'Desde enero de 2026 la leche en polvo de Estados Unidos entra con arancel cero y sin límite de volumen (secc. 7).',
+      'La reforma laboral sube los recargos nocturno (desde las 7:00 p. m.) y dominical (90 % en 2026 y 100 % en 2027) en una planta que trabaja todos los días (secc. 7).',
+      'El yogurt tradicional lleva el sello «EXCESO EN AZÚCARES» y el 36 % de los hogares revisa los sellos antes de comprar (secc. 4 y 7).',
+      'Marcas nacionales, tiendas de descuento con marca propia e informales entre 15 % y 20 % más baratos compiten por el mismo cliente (secc. 4 y 7).',
+      'Las sequías reducen el acopio (−12 % entre febrero y abril de 2024) y las lluvias inundan vías rurales (secc. 7).',
+      'La autoridad ambiental pidió en 2026 un plan para reducir los vertimientos de lactosuero (secc. 5).'
+    ],
+    FO: [
+      'Ofrecer la línea Ribera Natural a las dos cadenas de Bolívar y Magdalena que pidieron cotización, usando el 20 % de capacidad libre de la planta.',
+      'Ampliar el portafolio deslactosado, sin azúcar añadida y alto en proteína para captar a los consumidores que pagan entre 10 % y 15 % más.'
+    ],
+    FA: [
+      'Asegurar con los 64 ganaderos acuerdos de acopio para la temporada seca, apoyados en el pago cumplido, frente a la leche en polvo importada.',
+      'Diferenciarse por frescura y cadena de frío frente a informales y marcas propias, con la promesa «leche fresca del Caribe».'
+    ],
+    DO: [
+      'Implementar una aplicación de pedidos para preventistas y un canal de WhatsApp conectados a un plan maestro de producción, para reducir vencidos y devoluciones.',
+      'Financiar con crédito de fomento la reparación del frío de la flota, los sensores de temperatura y el aprovechamiento del lactosuero.'
+    ],
+    DA: [
+      'Crear una escuela de BPM, inducción y plan de carrera para bajar la rotación y la merma frente al mayor costo laboral de la reforma.',
+      'Cambiar las comisiones de volumen a margen y devoluciones para proteger la rentabilidad ante la competencia por precio.'
+    ]
+  };
+  // Estados financieros (orden 2026, 2025, 2024) – sección 3 del caso
+  S0.financiera.v = {
+    caja:[17e6,19e6,21e6], bancos:[58e6,121e6,186e6], clientes:[1240e6,1010e6,860e6], anticipos:[95e6,84e6,72e6],
+    anticipoImp:[112e6,104e6,96e6], inventarios:[655e6,560e6,470e6],
+    construcciones:[1650e6,1650e6,1650e6], maquinaria:[2985e6,2950e6,2250e6], eqOficina:[85e6,82e6,78e6],
+    eqComputo:[121e6,112e6,104e6], flota:[980e6,980e6,860e6], gastosAnticipados:[43e6,40e6,36e6], depreciacion:[-1640e6,-1385e6,-1150e6],
+    bancosCP:[655e6,540e6,310e6], proveedores:[905e6,792e6,690e6], costosPorPagar:[141e6,118e6,96e6], retFuente:[24e6,22e6,19e6],
+    ivaRetenido:[9e6,8e6,7e6], retNomina:[47e6,43e6,38e6], oblLaborales:[121e6,109e6,96e6], acreedores:[38e6,33e6,28e6], ivaPorPagar:[21e6,19e6,17e6],
+    bancosLP:[1215115500,1443701500,1091371500], corporaciones:[380e6,400e6,420e6],
+    capital:[1800e6,1800e6,1800e6], prima:[120e6,120e6,120e6], reservasOblig:[238425600,227867000,205000000], otrasReservas:[60e6,60e6,60e6],
+    utilidadesAcum:[626458900,591431500,535628500],
+    unidades:[3210000,3180000,3120000], ventasBrutas:[8640e6,8120e6,7450e6], devoluciones:[682560000,487200000,312900000],
+    costoVentas:[5950e6,5573e6,4996e6], gastosAdmin:[748e6,705e6,640e6], gastosVentas:[927e6,868e6,785e6],
+    ingNoOp:[44e6,41e6,38e6], gastosNoOp:[214e6,176e6,112e6], impuesto:[56854000,123130000,224735000], reservas:[10558600,22867000,41736500]
+  };
+  const P = S0.perspectivas;
+  const def = (o, d) => Object.assign(o, d, {hist:Object.assign(o.hist, d.hist||{}), ficha:Object.assign(o.ficha, d.ficha||{})});
+  // ---- Financiera (35 %) ----
+  P[0].general = 'Recuperar la rentabilidad de la empresa en 2027 sin renunciar al precio justo.';
+  P[0].justificacion = 'El margen neto es la meta central de la junta y resume el resultado. La rentabilidad del patrimonio usa la misma utilidad neta, así que se sigue en el módulo financiero y no se repite aquí. Devoluciones (7,9 % de las ventas, $682,6 millones) y costo por unidad ($1.854) son las dos palancas que explican la caída de la utilidad (secc. 2 y 3).';
+  def(P[0].objetivos[0], {objetivo:'Recuperar el margen neto', meta:'Margen neto de al menos 4 % de los ingresos operacionales en 2027', indicador:'Margen neto', unidad:'%', sentido:'mas', ideal:4, actual:1.19, peso:40, hist:{'2024':5.26,'2025':2.70},
+    ficha:{proposito:'Medir cuánto de cada peso vendido queda como utilidad neta para los socios.', formula:'Utilidad neta del ejercicio / ingresos operacionales × 100', frecuencia:'Mensual', fuente:'Estado de resultados del software contable', responsable:'Diana Barrios – Jefe administrativa y financiera', accion:'Si baja de 3 %, el comité directivo revisa en el mes el costo, las devoluciones y los gastos financieros y ajusta el plan.', observaciones:'Meta de la junta directiva. 2026: 1,19 % con cierre preliminar.'}});
+  def(P[0].objetivos[1], {objetivo:'Reducir las devoluciones', meta:'Devoluciones por debajo de 4 % de las ventas brutas', indicador:'Devoluciones sobre ventas brutas', unidad:'%', sentido:'menos', ideal:4, actual:7.90, peso:30, hist:{'2024':4.20,'2025':6.00},
+    ficha:{proposito:'Controlar el dinero que se pierde por producto devuelto, rebajas y descuentos.', formula:'Devoluciones, rebajas y descuentos / ventas brutas × 100', frecuencia:'Mensual', fuente:'Estado de resultados y registro de devoluciones por ruta', responsable:'Diana Barrios con Liliana Orozco (comercial)', accion:'Analizar las devoluciones por causa, ruta y producto; el 61 % es por vencimiento.', observaciones:'Menos es mejor. 2024: 4,2 %; 2026: 7,9 %.'}});
+  def(P[0].objetivos[2], {objetivo:'Bajar el costo por unidad', meta:'Costo por unidad no mayor a $1.750', indicador:'Costo por unidad vendida', unidad:'$', sentido:'menos', ideal:1750, actual:1853.58, peso:30, hist:{'2024':1601.28,'2025':1752.52},
+    ficha:{proposito:'Seguir la eficiencia en costos de producción por cada unidad vendida.', formula:'Costo de ventas / unidades vendidas', frecuencia:'Mensual', fuente:'Contabilidad de costos y reporte de producción', responsable:'Diana Barrios – Jefe administrativa y financiera', accion:'Si supera $1.800, revisar con producción la merma, el OEE y el precio de la leche.', observaciones:'Menos es mejor. Meta: volver al costo de 2025.'}});
+  // ---- Cliente (30 %) ----
+  P[1].general = 'Recuperar la confianza del tendero y crecer en la línea de mayor margen.';
+  P[1].justificacion = 'Las entregas completas y a tiempo (81 %) y la retención (79 %) explican la pérdida de 433 clientes y buena parte de las quejas. La línea premium es la de mayor margen (46 %) y la piden los supermercados. Satisfacción y tiempo de respuesta a PQR mejoran como consecuencia de las dos primeras (secc. 2 y 4).';
+  def(P[1].objetivos[0], {objetivo:'Entregar los pedidos completos y a tiempo', meta:'95 % de los pedidos entregados completos y a tiempo', indicador:'Pedidos completos y a tiempo', unidad:'%', sentido:'mas', ideal:95, actual:81.00, peso:35, hist:{'2024':92.00,'2025':87.00},
+    ficha:{proposito:'Medir el cumplimiento de la promesa de entrega a tiendas, supermercados e instituciones.', formula:'Pedidos entregados completos y a tiempo / pedidos despachados × 100', frecuencia:'Semanal', fuente:'Planillas de despacho y confirmación de entrega', responsable:'Jaime Polo – Coordinador de logística', accion:'En la reunión semanal revisar las rutas con más pedidos tarde o incompletos y la hora de salida de los camiones.', observaciones:'2026: 35.478 de 43.800 pedidos. Depende de la hora de cierre de producción.'}});
+  def(P[1].objetivos[1], {objetivo:'Retener a los clientes', meta:'Retener al menos el 90 % de los clientes', indicador:'Retención de clientes', unidad:'%', sentido:'mas', ideal:90, actual:78.98, peso:30, hist:{'2024':90.98,'2025':89.00},
+    ficha:{proposito:'Saber qué parte de los clientes del inicio del año sigue comprando.', formula:'Clientes del inicio que siguen activos al cierre / clientes activos al inicio × 100', frecuencia:'Mensual', fuente:'Base de clientes del área comercial (futuro CRM)', responsable:'Liliana Orozco – Jefe comercial', accion:'Visitar a los clientes sin compras en 30 días y registrar la causa de la pérdida.', observaciones:'2026: 1.627 de 2.060 clientes.'}});
+  def(P[1].objetivos[2], {objetivo:'Crecer en la línea premium Ribera Natural', meta:'Línea premium con el 15 % de las ventas brutas', indicador:'Participación de la línea premium', unidad:'%', sentido:'mas', ideal:15, actual:9, peso:35, hist:{'2024':4,'2025':7},
+    ficha:{proposito:'Medir el crecimiento de la línea de mayor margen de contribución (46 %).', formula:'Ventas brutas de Ribera Natural / ventas brutas totales × 100', frecuencia:'Mensual', fuente:'Facturación por línea de producto', responsable:'Liliana Orozco – Jefe comercial', accion:'Si no crece, revisar comisiones por margen, exhibición en supermercados y cotizaciones en Bolívar y Magdalena.', observaciones:'2024: 4 %; 2026: 9 %.'}});
+  // ---- Procesos internos (20 %) ----
+  P[2].general = 'Producir y entregar con menos pérdidas, más eficiencia y la cadena de frío asegurada.';
+  P[2].justificacion = 'La merma (4,3 %) y el OEE (58 %) explican el aumento del costo por unidad; las rupturas de cadena de frío (41) explican el producto vencido que se devuelve. El mantenimiento preventivo y los lotes rechazados se atacan con las iniciativas de estos tres objetivos (secc. 2 y 5).';
+  def(P[2].objetivos[0], {objetivo:'Reducir la merma de leche', meta:'Merma de leche en proceso de 2,5 % o menos', indicador:'Merma de leche en proceso', unidad:'%', sentido:'menos', ideal:2.5, actual:4.30, peso:35, hist:{'2024':2.90,'2025':3.60},
+    ficha:{proposito:'Controlar la leche que se pierde en derrames, reprocesos y producto fuera de especificación.', formula:'Litros perdidos en proceso / litros recibidos × 100', frecuencia:'Semanal', fuente:'Balance de leche de producción', responsable:'Ing. Hernán Castro – Jefe de producción', accion:'Analizar las pérdidas por turno y etapa; apoyarse en el plan maestro de producción.', observaciones:'Menos es mejor. 2026: 100.620 de 2.340.000 litros.'}});
+  def(P[2].objetivos[1], {objetivo:'Mejorar la eficiencia de la línea de envasado', meta:'OEE de la línea de envasado de 75 % o más', indicador:'OEE de la línea de envasado', unidad:'%', sentido:'mas', ideal:75, actual:58, peso:35, hist:{'2024':71,'2025':63},
+    ficha:{proposito:'Medir la eficiencia global de la línea de envasado.', formula:'Disponibilidad × rendimiento × calidad', frecuencia:'Semanal', fuente:'Registro de paradas y producción de la línea', responsable:'Ing. Hernán Castro – Jefe de producción', accion:'Atacar las paradas no programadas con el plan de mantenimiento preventivo.', observaciones:'2026: 77 % × 85 % × 89 % = 58 %.'}});
+  def(P[2].objetivos[2], {objetivo:'Proteger la cadena de frío en ruta', meta:'Máximo 10 rupturas de cadena de frío al año', indicador:'Rupturas de cadena de frío (12 meses)', unidad:'rupturas', sentido:'menos', ideal:10, actual:41, peso:30, hist:{'2024':12,'2025':26},
+    ficha:{proposito:'Controlar las rupturas de la cadena de frío en las rutas de entrega.', formula:'Número de rupturas registradas en los últimos 12 meses', frecuencia:'Mensual', fuente:'Sensores de temperatura y GPS de los camiones; reportes de conductores', responsable:'Jaime Polo – Coordinador de logística', accion:'Revisar cada ruptura el mismo día: camión, ruta y producto afectado.', observaciones:'Menos es mejor. Solo 4 de 9 camiones tienen sensor, así que el dato puede estar subestimado.'}});
+  // ---- Aprendizaje y crecimiento (15 %) ----
+  P[3].general = 'Formar y retener un equipo competente que sostenga la calidad y la eficiencia.';
+  P[3].justificacion = 'La rotación (29 %), el bajo cumplimiento de la capacitación (11 de 24) y el BPM vigente (38 %) explican la merma, los lotes rechazados y los errores. El clima laboral y la aplicación móvil de pedidos se apoyan en estos objetivos y en el plan de acción (secc. 6).';
+  def(P[3].objetivos[0], {objetivo:'Cumplir el plan de capacitación', meta:'Ejecutar el 100 % del plan de capacitación', indicador:'Cumplimiento del plan de capacitación', unidad:'%', sentido:'mas', ideal:100, actual:45.83, peso:30, hist:{'2024':85.00,'2025':68.18},
+    ficha:{proposito:'Asegurar que el plan de formación se ejecute.', formula:'Capacitaciones ejecutadas / capacitaciones programadas a la fecha × 100', frecuencia:'Mensual', fuente:'Plan de capacitación de talento humano', responsable:'Kelly De la Hoz – Coordinadora de talento humano', accion:'Reprogramar en el mismo mes toda capacitación cancelada.', observaciones:'2026: 11 de 24 capacitaciones.'}});
+  def(P[3].objetivos[1], {objetivo:'Reducir la rotación de personal', meta:'Rotación de personal de 15 % o menos', indicador:'Rotación de personal', unidad:'%', sentido:'menos', ideal:15, actual:28.87, peso:35, hist:{'2024':14.77,'2025':21.51},
+    ficha:{proposito:'Medir la salida de personas y su efecto en la operación.', formula:'Retiros en el periodo / trabajadores promedio × 100 (anualizado)', frecuencia:'Mensual', fuente:'Nómina y registro de retiros', responsable:'Kelly De la Hoz – Coordinadora de talento humano', accion:'Hacer entrevista de retiro y analizar los retiros por cargo y supervisor.', observaciones:'Menos es mejor. 2026: 28 retiros sobre 97 trabajadores promedio.'}});
+  def(P[3].objetivos[2], {objetivo:'Certificar en BPM a todos los operarios', meta:'100 % de los operarios con curso de BPM vigente', indicador:'Operarios con BPM vigente', unidad:'%', sentido:'mas', ideal:100, actual:38, peso:35, hist:{'2024':81,'2025':60},
+    ficha:{proposito:'Garantizar que todos los operarios tengan vigente el curso de Buenas Prácticas de Manufactura.', formula:'Operarios con curso de BPM vigente / total de operarios × 100', frecuencia:'Mensual', fuente:'Registro de formación y hojas de vida', responsable:'Ing. Paola Charris – Jefe de calidad', accion:'Ningún operario nuevo entra a la línea sin inducción y curso de BPM.', observaciones:'2026: 38 %.'}});
+  S0.relaciones = [['A1','P1'],['A1','P2'],['A3','P1'],['A2','P2'],['A2','P3'],['P1','F3'],['P2','F3'],['P2','C1'],['P3','F2'],['P3','C2'],['C1','C2'],['C2','F1'],['C3','F1'],['F2','F1'],['F3','F1']];
+  S0.plan = [
+    {objetivo:'P3', iniciativa:'Reparar el equipo de frío de 3 camiones e instalar GPS y sensor de temperatura en los 5 que no lo tienen', responsable:'Jaime Polo', costo:95000000, plazo:'Marzo 2027', resultado:'Máximo 10 rupturas al año y menos devoluciones por vencimiento'},
+    {objetivo:'C1', iniciativa:'Aplicación móvil de pedidos para los 9 preventistas, conectada a la facturación', responsable:'Liliana Orozco', costo:60000000, plazo:'Abril 2027', resultado:'Pedidos sin errores de digitación y 95 % de entregas completas y a tiempo'},
+    {objetivo:'F2', iniciativa:'Plan maestro de producción conectado con los pedidos y rotación de producto en tiendas', responsable:'Ing. Hernán Castro', costo:40000000, plazo:'Junio 2027', resultado:'Devoluciones por debajo de 4 % de las ventas brutas'},
+    {objetivo:'P2', iniciativa:'Programa de mantenimiento preventivo con software y repuestos críticos', responsable:'Ing. Hernán Castro', costo:80000000, plazo:'Julio 2027', resultado:'OEE de 75 % y 95 % de preventivos ejecutados'},
+    {objetivo:'C3', iniciativa:'Comisiones por margen y devoluciones; impulso de Ribera Natural en supermercados de Atlántico, Bolívar y Magdalena', responsable:'Liliana Orozco', costo:45000000, plazo:'Marzo 2027', resultado:'Línea premium con el 15 % de las ventas brutas'},
+    {objetivo:'C2', iniciativa:'Reformular el yogurt tradicional para retirar el sello de exceso en azúcares', responsable:'Ing. Paola Charris', costo:35000000, plazo:'Septiembre 2027', resultado:'Yogurt sin sello y recuperación de clientes que lo dejaron de comprar'},
+    {objetivo:'A3', iniciativa:'Escuela de BPM e inducción obligatoria para operarios y conductores nuevos', responsable:'Ing. Paola Charris y Kelly De la Hoz', costo:30000000, plazo:'Mayo 2027', resultado:'100 % de los operarios con BPM vigente'},
+    {objetivo:'A2', iniciativa:'Plan de carrera, formación de supervisores y revisión de turnos ante la reforma laboral', responsable:'Kelly De la Hoz', costo:40000000, plazo:'Agosto 2027', resultado:'Rotación de personal de 15 % o menos'},
+    {objetivo:'P1', iniciativa:'Control de merma por turno y bono de producción por merma y calidad, no por litros', responsable:'Ing. Hernán Castro', costo:10000000, plazo:'Febrero 2027', resultado:'Merma de leche de 2,5 % o menos'},
+    {objetivo:'A1', iniciativa:'Cronograma de capacitación 2027 con reprogramación obligatoria y seguimiento mensual', responsable:'Kelly De la Hoz', costo:10000000, plazo:'Enero 2027', resultado:'100 % del plan de capacitación ejecutado'},
+    {objetivo:'F1', iniciativa:'Refinanciar el crédito de la línea de envasado con banca de fomento para bajar los gastos financieros', responsable:'Diana Barrios', costo:5000000, plazo:'Marzo 2027', resultado:'Menores gastos financieros y margen neto de 4 %'}
+  ];
+  S0.series = {origen:'Datos de prueba incluidos en el aplicativo', prueba:true, meses:SERIE_PRUEBA.meses.slice(), valores:JSON.parse(JSON.stringify(SERIE_PRUEBA.valores))};
+  return S0;
+}
+
+/* =====================================================================
+   4. GUARDADO EN EL NAVEGADOR (localStorage)
+   ===================================================================== */
+let S;
+try { const g = localStorage.getItem(LS_KEY); S = g ? normalizar(JSON.parse(g)) : estadoVacio(); }
+catch(e){ S = estadoVacio(); }
+function guardar(){
+  clearTimeout(guardar._t);
+  guardar._t = setTimeout(() => {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      $('#estadoGuardado').textContent = 'Guardado ' + new Date().toLocaleTimeString('es-CO', {hour:'2-digit', minute:'2-digit'});
+    } catch(e){ toast('No se pudo guardar en el navegador: ' + e.message); }
+  }, 250);
+}
+
+/* =====================================================================
+   5. CÁLCULOS DEL BSC
+   % cumplimiento = actual/ideal (más es mejor) o ideal/actual (menos es mejor), tope 100 %
+   Factor homogéneo = % cumplimiento × peso específico / 100
+   Resultado de la perspectiva = suma de factores homogéneos
+   Puntaje global = Σ (resultado de la perspectiva × peso de la perspectiva / 100)
+   ===================================================================== */
+function cumplimiento(o, valor){
+  const a = parseNum(valor), i = parseNum(o.ideal);
+  if (!isFinite(a) || !isFinite(i)) return NaN;
+  let c;
+  if (o.sentido === 'menos') c = a <= 0 ? 1 : i / a;
+  else { if (i === 0) return NaN; c = a / i; }
+  return Math.max(0, Math.min(1, c)) * 100;
+}
+function semaforo(v, verde, amarillo){
+  if (!isFinite(v)) return 'gris';
+  if (v >= parseNum(verde)) return 'verde';
+  if (v >= parseNum(amarillo)) return 'amarillo';
+  return 'rojo';
+}
+function valorPeriodo(o, periodo){
+  if (periodo === 'base' || periodo === undefined) return o.actual;
+  const serie = S.series.valores[o.id];
+  return serie ? serie[periodo] : undefined;
+}
+function calcular(periodo='base'){
+  const per = S.perspectivas.map(p => {
+    const objs = p.objetivos.map(o => {
+      const valor = valorPeriodo(o, periodo);
+      const c = cumplimiento(o, valor);
+      const peso = parseNum(o.peso);
+      const factor = isFinite(c) && isFinite(peso) ? c * peso / 100 : NaN;
+      return {o, p, valor, cumpl:c, peso, factor, sem:semaforo(c, o.verde, o.amarillo)};
+    });
+    const sumPeso = objs.reduce((s, x) => s + (isFinite(x.peso) ? x.peso : 0), 0);
+    const res = objs.every(x => isFinite(x.factor)) ? objs.reduce((s, x) => s + x.factor, 0) : NaN;
+    const peso = parseNum(p.peso);
+    return {p, objs, sumPeso, res, peso, aporte: isFinite(res) && isFinite(peso) ? res * peso / 100 : NaN, sem:semaforo(res, p.verde, p.amarillo)};
+  });
+  const global = per.every(x => isFinite(x.aporte)) ? per.reduce((s, x) => s + x.aporte, 0) : NaN;
+  return {per, global, sem:semaforo(global, S.global.verde, S.global.amarillo), periodo};
+}
+const todosObjetivos = () => S.perspectivas.flatMap(p => p.objetivos.map(o => ({o, p})));
+const buscarObj = id => todosObjetivos().find(x => x.o.id === id);
+function etiquetaPeriodo(per){ return per === 'base' ? 'Línea base: cierre 2026' : 'Mes ' + (S.series.meses[per] || ''); }
+
+/* ---------- Información financiera ---------- */
+const BAL = [
+  ['h','ACTIVOS CORRIENTES'],['i','caja','Caja'],['i','bancos','Bancos'],['i','clientes','Clientes'],['i','anticipos','Anticipos y avances'],
+  ['i','anticipoImp','Anticipo de impuestos y contribuciones'],['i','inventarios','Inventarios'],['t','tac','Total activo corriente'],
+  ['h','ACTIVOS NO CORRIENTES'],['i','construcciones','Construcciones y edificaciones'],['i','maquinaria','Maquinaria y equipo'],['i','eqOficina','Equipo de oficina'],
+  ['i','eqComputo','Equipo de computación y comunicación'],['i','flota','Flota y equipo de transporte'],['i','gastosAnticipados','Gastos pagados por anticipado'],
+  ['i','depreciacion','Depreciación acumulada'],['t','tanc','Total activo no corriente'],['t','ta','TOTAL ACTIVOS'],
+  ['h','PASIVOS CORRIENTES'],['i','bancosCP','Bancos nacionales (corto plazo)'],['i','proveedores','Proveedores nacionales'],['i','costosPorPagar','Costos y gastos por pagar'],
+  ['i','retFuente','Retención en la fuente'],['i','ivaRetenido','Impuesto a las ventas retenido'],['i','retNomina','Retenciones y aportes de nómina'],
+  ['i','oblLaborales','Obligaciones laborales'],['i','acreedores','Acreedores varios'],['i','ivaPorPagar','Impuesto a las ventas por pagar'],['t','tpc','Total pasivos corrientes'],
+  ['h','PASIVOS NO CORRIENTES'],['i','bancosLP','Bancos nacionales (largo plazo)'],['i','corporaciones','Corporaciones financieras'],['t','tpnc','Total pasivos no corrientes'],['t','tp','TOTAL PASIVOS'],
+  ['h','PATRIMONIO'],['i','capital','Capital suscrito y pagado'],['i','prima','Prima en colocación de acciones'],['i','reservasOblig','Reservas obligatorias'],
+  ['i','otrasReservas','Otras reservas y superávit'],['i','utilidadesAcum','Utilidades acumuladas'],['t','tpat','Total patrimonio'],['t','tpp','TOTAL PASIVO Y PATRIMONIO']
+];
+const ERES = [
+  ['i','unidades','Unidades vendidas'],['i','ventasBrutas','Ingresos (ventas brutas)'],['i','devoluciones','Menos: devoluciones, rebajas y descuentos'],
+  ['t','ingOp','Total ingresos operacionales'],['i','costoVentas','Costos de ventas'],['t','ub','Utilidad bruta operacional'],
+  ['i','gastosAdmin','Gastos de administración'],['i','gastosVentas','Gastos de ventas'],['t','tgo','Total gastos operacionales'],['t','uop','Utilidad operacional'],
+  ['i','ingNoOp','Ingresos no operacionales'],['i','gastosNoOp','Gastos no operacionales (principalmente financieros)'],['t','uai','Utilidad antes de impuestos'],
+  ['i','impuesto','Provisión para impuesto de renta'],['t','ul','Utilidad líquida'],['i','reservas','Reservas (10 % de la utilidad líquida)'],['t','un','Utilidad neta del ejercicio']
+];
+const TOT = {
+  tac:['caja','bancos','clientes','anticipos','anticipoImp','inventarios'],
+  tanc:['construcciones','maquinaria','eqOficina','eqComputo','flota','gastosAnticipados','depreciacion'],
+  ta:['tac','tanc'],
+  tpc:['bancosCP','proveedores','costosPorPagar','retFuente','ivaRetenido','retNomina','oblLaborales','acreedores','ivaPorPagar'],
+  tpnc:['bancosLP','corporaciones'], tp:['tpc','tpnc'],
+  tpat:['capital','prima','reservasOblig','otrasReservas','utilidadesAcum'], tpp:['tp','tpat'],
+  ingOp:['ventasBrutas','-devoluciones'], ub:['ingOp','-costoVentas'], tgo:['gastosAdmin','gastosVentas'], uop:['ub','-tgo'],
+  uai:['uop','ingNoOp','-gastosNoOp'], ul:['uai','-impuesto'], un:['ul','-reservas']
+};
+function fin(k, y){
+  if (TOT[k]) return TOT[k].reduce((s, t) => { const neg = t[0] === '-'; return s + (neg ? -1 : 1) * fin(neg ? t.slice(1) : t, y); }, 0);
+  const arr = S.financiera.v[k];
+  return arr ? parseNum(arr[y]) : NaN;
+}
+const IND_FIN = [
+  {n:'Margen bruto', f:'Utilidad bruta / ingresos operacionales', u:'%', s:'mas', c:y => fin('ub',y) / fin('ingOp',y) * 100},
+  {n:'Margen operacional', f:'Utilidad operacional / ingresos operacionales', u:'%', s:'mas', c:y => fin('uop',y) / fin('ingOp',y) * 100},
+  {n:'Margen neto', f:'Utilidad neta / ingresos operacionales', u:'%', s:'mas', c:y => fin('un',y) / fin('ingOp',y) * 100},
+  {n:'Rentabilidad del patrimonio (ROE)', f:'Utilidad neta / total patrimonio', u:'%', s:'mas', c:y => fin('un',y) / fin('tpat',y) * 100},
+  {n:'Rentabilidad del activo (ROA)', f:'Utilidad neta / total activos', u:'%', s:'mas', c:y => fin('un',y) / fin('ta',y) * 100},
+  {n:'Costo por unidad', f:'Costo de ventas / unidades vendidas', u:'$', s:'menos', c:y => fin('costoVentas',y) / fin('unidades',y)},
+  {n:'Rotación de cartera (días)', f:'Clientes / ingresos operacionales × 365', u:'días', s:'menos', c:y => fin('clientes',y) / fin('ingOp',y) * 365},
+  {n:'Razón corriente', f:'Activo corriente / pasivo corriente', u:'veces', s:'mas', c:y => fin('tac',y) / fin('tpc',y)},
+  {n:'Nivel de endeudamiento', f:'Total pasivos / total activos', u:'%', s:'menos', c:y => fin('tp',y) / fin('ta',y) * 100},
+  {n:'Devoluciones sobre ventas brutas', f:'Devoluciones / ventas brutas', u:'%', s:'menos', c:y => fin('devoluciones',y) / fin('ventasBrutas',y) * 100}
+];
+const tieneFinanciera = () => isFinite(fin('ventasBrutas', 0));
+
+/* =====================================================================
+   6. VALIDACIONES
+   ===================================================================== */
+function validar(){
+  const a = [];
+  const sumP = S.perspectivas.reduce((s, p) => s + (esNum(p.peso) ? parseNum(p.peso) : 0), 0);
+  if (Math.abs(sumP - 100) > 0.01) a.push({t:'error', m:`Los pesos de las cuatro perspectivas suman ${fmt(sumP,2)}; deben sumar 100.`, sec:'cuadro'});
+  if (!String(S.empresa.nombre).trim()) a.push({t:'error', m:'Falta el nombre de la empresa (Portada).', sec:'portada'});
+  if (!String(S.direccionamiento.mision).trim()) a.push({t:'aviso', m:'Falta la misión (Direccionamiento).', sec:'direccionamiento'});
+  if (!String(S.direccionamiento.vision).trim()) a.push({t:'aviso', m:'Falta la visión (Direccionamiento).', sec:'direccionamiento'});
+  const nm = S.direccionamiento.metas.length, np = S.direccionamiento.politicas.length;
+  if (nm && (nm < 4 || nm > 6)) a.push({t:'aviso', m:`Hay ${nm} metas corporativas; el caso pide entre 4 y 6.`, sec:'direccionamiento'});
+  if (np && (np < 4 || np > 6)) a.push({t:'aviso', m:`Hay ${np} políticas; el caso pide entre 4 y 6.`, sec:'direccionamiento'});
+  S.perspectivas.forEach(p => {
+    if (!esNum(p.peso)) a.push({t:'error', m:`El peso de la perspectiva ${p.nombre} no es numérico.`, sec:'cuadro'});
+    const sp = p.objetivos.reduce((s, o) => s + (esNum(o.peso) ? parseNum(o.peso) : 0), 0);
+    if (Math.abs(sp - 100) > 0.01) a.push({t:'error', m:`Perspectiva ${p.nombre}: los pesos específicos suman ${fmt(sp,2)}; deben sumar 100.`, sec:'perspectivas', tab:p.id});
+    if (!esNum(p.verde) || !esNum(p.amarillo) || parseNum(p.verde) <= parseNum(p.amarillo)) a.push({t:'error', m:`Perspectiva ${p.nombre}: el rango verde debe ser numérico y mayor que el amarillo.`, sec:'perspectivas', tab:p.id});
+    p.objetivos.forEach(o => {
+      const falt = [['objetivo','objetivo'],['indicador','indicador'],['ideal','valor ideal'],['actual','valor actual'],['peso','peso']]
+        .filter(([k]) => String(o[k] ?? '').trim() === '').map(([,n]) => n);
+      if (falt.length) a.push({t:'error', m:`${o.id}: falta ${falt.join(', ')}.`, sec:'perspectivas', tab:p.id});
+      ['ideal','actual','peso','verde','amarillo'].forEach(k => {
+        if (String(o[k] ?? '').trim() !== '' && !esNum(o[k])) a.push({t:'error', m:`${o.id}: el valor «${o[k]}» en ${k} no es numérico.`, sec:'perspectivas', tab:p.id});
+      });
+      if (o.sentido === 'mas' && esNum(o.ideal) && parseNum(o.ideal) === 0) a.push({t:'error', m:`${o.id}: con «más es mejor» el valor ideal no puede ser 0.`, sec:'perspectivas', tab:p.id});
+      if (esNum(o.verde) && esNum(o.amarillo) && parseNum(o.verde) <= parseNum(o.amarillo)) a.push({t:'error', m:`${o.id}: el rango verde debe ser mayor que el amarillo.`, sec:'perspectivas', tab:p.id});
+      ['2024','2025'].forEach(y => { const v = o.hist[y]; if (String(v ?? '').trim() !== '' && !esNum(v)) a.push({t:'error', m:`${o.id}: el valor ${y} «${v}» no es numérico (Tendencias).`, sec:'tendencias'}); });
+    });
+  });
+  if (!esNum(S.global.verde) || !esNum(S.global.amarillo) || parseNum(S.global.verde) <= parseNum(S.global.amarillo)) a.push({t:'error', m:'Los rangos del semáforo global deben ser numéricos y el verde mayor que el amarillo.', sec:'cuadro'});
+  ['F','D','O','A'].forEach(k => { const n = S.dofa[k].length; if (n && n < 5) a.push({t:'aviso', m:`DOFA: el cuadrante ${k} tiene ${n} elementos; el caso pide mínimo 5.`, sec:'dofa'}); });
+  ['FO','FA','DO','DA'].forEach(k => { const n = S.dofa[k].length; if (n && n < 2) a.push({t:'aviso', m:`DOFA: hay ${n} estrategia(s) ${k}; el caso pide mínimo 2.`, sec:'dofa'}); });
+  Object.entries(S.financiera.v).forEach(([k, arr]) => (arr || []).forEach((v, y) => {
+    if (String(v ?? '').trim() !== '' && !esNum(v)) a.push({t:'error', m:`Información financiera: el valor «${v}» (${S.financiera.anios[y]}) no es numérico.`, sec:'financiera'});
+  }));
+  if (tieneFinanciera()) [0,1,2].forEach(y => {
+    const d = fin('ta', y) - fin('tpp', y);
+    if (isFinite(d) && Math.abs(d) > 1) a.push({t:'error', m:`Balance ${S.financiera.anios[y]}: el activo no cuadra con pasivo + patrimonio (diferencia ${pesos(d)}).`, sec:'financiera'});
+  });
+  const total = S.plan.reduce((s, x) => s + (esNum(x.costo) ? parseNum(x.costo) : 0), 0);
+  if (total > parseNum(S.presupuesto)) a.push({t:'error', m:`El plan de acción cuesta ${pesos(total)} y supera el presupuesto de ${pesos(S.presupuesto)}.`, sec:'plan'});
+  S.plan.forEach((x, i) => {
+    if (!String(x.iniciativa || '').trim() || !String(x.responsable || '').trim()) a.push({t:'error', m:`Plan de acción, fila ${i+1}: faltan la iniciativa o el responsable.`, sec:'plan'});
+    if (String(x.costo ?? '').trim() !== '' && !esNum(x.costo)) a.push({t:'error', m:`Plan de acción, fila ${i+1}: el costo «${x.costo}» no es numérico.`, sec:'plan'});
+  });
+  return a;
+}
+function pintarAlertas(){
+  const a = validar();
+  const b = $('#btnAlertas');
+  b.textContent = '⚠ ' + a.length; b.classList.toggle('hay', a.length > 0);
+  b.title = a.length ? a.length + ' alertas de validación' : 'Sin alertas de validación';
+  $('#listaAlertas').innerHTML = a.length
+    ? '<ul>' + a.map(x => `<li><a href="#${x.sec}" ${x.tab ? `data-tab-go="${x.tab}"` : ''}>${x.t === 'error' ? '⛔' : '⚠️'} ${esc(x.m)}</a></li>`).join('') + '</ul>'
+    : '<p class="aviso ok">Todo en orden: no hay alertas.</p>';
+  return a;
+}
+function alertasDe(sec, tab){
+  const a = validar().filter(x => x.sec === sec && (!tab || !x.tab || x.tab === tab));
+  return a.length ? `<div class="aviso error"><b>Revisa antes de continuar:</b><ul style="margin:4px 0 0">${a.map(x => `<li>${esc(x.m)}</li>`).join('')}</ul></div>` : '';
+}
+
+/* =====================================================================
+   7. GRÁFICAS (Chart.js)
+   ===================================================================== */
+const charts = {};
+function hayChart(){ return typeof Chart !== 'undefined'; }
+function sinChart(el){
+  if (el) el.outerHTML = '<div class="aviso">No se pudieron cargar las gráficas: revisa la conexión a Internet (Chart.js se carga desde un CDN).</div>';
+}
+function mkChart(id, cfg){
+  const el = document.getElementById(id);
+  if (!el) return null;
+  if (!hayChart()){ sinChart(el); return null; }
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(el, cfg);
+  return charts[id];
+}
+if (hayChart()){
+  Chart.defaults.font.family = '"Segoe UI",system-ui,Roboto,Arial,sans-serif';
+  Chart.defaults.color = '#55636E';
+  Chart.defaults.maintainAspectRatio = false;
+}
+/* Líneas de referencia del semáforo (plugin propio) */
+const pluginRangos = {
+  id:'rangos',
+  afterDraw(chart, args, opts){
+    if (!opts || !opts.lineas) return;
+    const {ctx, chartArea:a} = chart; const esc = chart.scales[opts.eje || 'y'];
+    if (!esc) return;
+    opts.lineas.forEach(l => {
+      const pos = esc.getPixelForValue(l.v);
+      ctx.save(); ctx.strokeStyle = l.c; ctx.setLineDash([6,4]); ctx.lineWidth = 1.5; ctx.beginPath();
+      if (opts.eje === 'x'){ ctx.moveTo(pos, a.top); ctx.lineTo(pos, a.bottom); } else { ctx.moveTo(a.left, pos); ctx.lineTo(a.right, pos); }
+      ctx.stroke(); ctx.restore();
+    });
+  }
+};
+function cfgPerspectivas(calc, animar=true){
+  return {
+    type:'bar',
+    data:{labels: calc.per.map(x => partir(x.p.nombre, 14)), datasets:[{label:'Resultado de la perspectiva', data: calc.per.map(x => isFinite(x.res) ? +x.res.toFixed(2) : null),
+      backgroundColor: calc.per.map(x => SEM_COLOR[x.sem]), borderRadius:8}]},
+    options:{animation: animar ? undefined : false, responsive: animar, scales:{y:{min:0, max:100, title:{display:true, text:'Puntos (0-100)'}}},
+      plugins:{legend:{display:false}, rangos:{lineas:[{v:parseNum(S.global.verde), c:SEM_COLOR.verde},{v:parseNum(S.global.amarillo), c:SEM_COLOR.amarillo}]},
+        tooltip:{callbacks:{afterLabel: c => { const x = calc.per[c.dataIndex]; return [`Peso de la perspectiva: ${fmt(x.peso,0)} %`, `Aporte al puntaje global: ${fmt(x.aporte,2)} puntos`, `Semáforo: ${SEM_TXT[x.sem]}`]; }}}}},
+    plugins:[pluginRangos]
+  };
+}
+function cfgIndicadores(objs, animar=true){
+  return {
+    type:'bar',
+    data:{labels: objs.map(x => x.o.id + ' · ' + (x.o.indicador || 'Sin nombre')), datasets:[{label:'% de cumplimiento', data: objs.map(x => isFinite(x.cumpl) ? +x.cumpl.toFixed(2) : null),
+      backgroundColor: objs.map(x => SEM_COLOR[x.sem]), borderRadius:6}]},
+    options:{indexAxis:'y', animation: animar ? undefined : false, responsive: animar, scales:{x:{min:0, max:100, title:{display:true, text:'% de cumplimiento'}}},
+      plugins:{legend:{display:false}, tooltip:{callbacks:{afterLabel: c => { const x = objs[c.dataIndex]; return [`Perspectiva: ${x.p.nombre}`, `Valor: ${fmtVal(x.valor, x.o.unidad)} · Ideal: ${fmtVal(x.o.ideal, x.o.unidad)}`, `Sentido: ${x.o.sentido === 'menos' ? 'menos es mejor' : 'más es mejor'}`, `Factor homogéneo: ${fmt(x.factor,2)}`]; }}}}}
+  };
+}
+
+/* =====================================================================
+   8. MÓDULOS (vistas)
+   ===================================================================== */
+const UI = {sec:'portada', tab:'F', periodo:'base', filtro:'todas', indTend:'F1', tendBase:'2024', tendComp:'2026', indAnual:'F1'};
+
+function vPortada(){
+  const c = calcular();
+  const fv = tieneFinanciera();
+  return `
+  <div class="hero">
+    <svg width="110" height="110" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M32 10c6 9 12 16 12 23a12 12 0 0 1-24 0c0-7 6-14 12-23z" fill="#0B4F7C"/><path d="M4 42c7-4 13-4 19 0s12 4 18 0 12-4 19 0v2a30 30 0 0 1-56 0z" fill="#1FA5A0"/></svg>
+    <div>
+      <h1>${esc(S.empresa.nombre || 'Lácteos Ribera Caribe S.A.S.')}</h1>
+      <p><b>Balanced Scorecard 2027</b> · Tablero de mando para recuperar la rentabilidad</p>
+      <p>Malambo, Atlántico · Leche fresca, precio justo y la confianza del tendero</p>
+      <div class="chips">
+        <div class="chip">Ventas brutas 2026<b>${fv ? millones(fin('ventasBrutas',0)) : '—'}</b></div>
+        <div class="chip">Margen neto 2026<b>${fv ? fmt(fin('un',0)/fin('ingOp',0)*100,2) + ' %' : '—'}</b></div>
+        <div class="chip">Puntaje global del BSC<b>${isFinite(c.global) ? fmt(c.global,1) + ' / 100' : '—'}</b></div>
+      </div>
+    </div>
+    <svg class="ola" viewBox="0 0 200 100" aria-hidden="true"><path d="M0 60c30-20 60-20 100 0s70 20 100 0v40H0z" fill="#fff"/></svg>
+  </div>
+  ${!S.precargado ? `<div class="aviso"><b>¿Primera vez?</b> Pulsa el botón para cargar los datos del caso Lácteos Ribera Caribe y ver el tablero completo. Después puedes editar todo.
+     <div style="margin-top:8px"><button class="btn sol" data-action="precargar">Precargar datos del caso</button></div></div>` : ''}
+  <div class="grid2">
+    <div class="tarjeta">
+      <h3>Equipo consultor</h3>
+      <div class="campo"><label>Nombre de la empresa *</label>${inp('empresa.nombre', S.empresa.nombre, {label:'Nombre de la empresa'})}</div>
+      <div class="campo"><label>Grupo</label>${inp('empresa.grupo', S.empresa.grupo, {ph:'Ej.: Grupo 3', label:'Grupo'})}</div>
+      <div class="campo"><label>Integrantes (uno por línea)</label>${ta('empresa.integrantes', S.empresa.integrantes, {rows:4, ph:'Nombre 1\nNombre 2\nNombre 3', label:'Integrantes'})}</div>
+      <div class="campo"><label>Fecha del informe</label><input type="date" data-path="empresa.fecha" data-type="text" value="${esc(S.empresa.fecha)}" aria-label="Fecha"></div>
+    </div>
+    <div class="tarjeta">
+      <h3>Cómo usar el aplicativo</h3>
+      <ol class="ayuda" style="font-size:.9rem">
+        <li><b>Precargar datos del caso</b> llena todos los módulos con la información de Lácteos Ribera Caribe.</li>
+        <li>Revisa y ajusta <b>Perspectivas</b>: 3 objetivos por perspectiva con meta, indicador, ideal 2027, actual 2026, sentido y peso.</li>
+        <li>El <b>Cuadro de mando</b> y el <b>Dashboard</b> se recalculan solos. Los semáforos usan los rangos que definas.</li>
+        <li>Carga las series mensuales en <b>Datos</b> con un archivo CSV para ver la tendencia mes a mes.</li>
+        <li>Pulsa <b>Generar informe</b> para armar el informe ejecutivo e imprimirlo o guardarlo en PDF.</li>
+        <li>Todo se guarda solo en este navegador. Usa <b>Exportar JSON</b> para pasar los datos a otro equipo.</li>
+      </ol>
+      <p class="ayuda">Lácteos Ribera Caribe S.A.S. es una empresa ficticia creada con fines académicos.</p>
+    </div>
+  </div>`;
+}
+
+function vDireccionamiento(){
+  const d = S.direccionamiento;
+  const cont = (n, min, max) => `<span class="contador ${n >= min && n <= max ? 'bien' : 'mal'}">${n} (entre ${min} y ${max})</span>`;
+  return `<h2>Direccionamiento estratégico</h2>
+  <p class="ayuda">Propuesta construida a partir de las secciones 1, 7 y 8 del caso. El equipo puede ajustarla. Escribe un elemento por línea en las listas.</p>
+  ${alertasDe('direccionamiento')}
+  <div class="grid2">
+    <div class="tarjeta"><h3>Misión</h3>${ta('direccionamiento.mision', d.mision, {rows:6, label:'Misión'})}</div>
+    <div class="tarjeta"><h3>Visión 2030</h3>${ta('direccionamiento.vision', d.vision, {rows:6, label:'Visión'})}</div>
+  </div>
+  <div class="tarjeta"><h3>Valores</h3>${ta('direccionamiento.valores', d.valores, {lines:true, rows:5, label:'Valores'})}</div>
+  <div class="grid2">
+    <div class="tarjeta"><h3>Metas corporativas ${cont(d.metas.length,4,6)}</h3>${ta('direccionamiento.metas', d.metas, {lines:true, rows:7, label:'Metas'})}</div>
+    <div class="tarjeta"><h3>Políticas ${cont(d.politicas.length,4,6)}</h3>${ta('direccionamiento.politicas', d.politicas, {lines:true, rows:7, label:'Políticas'})}</div>
+  </div>
+  <div class="tarjeta"><h3>Objetivos estratégicos</h3>
+    <p class="ayuda">Se toman de la sección Perspectivas, para que haya una sola fuente.</p>
+    <div class="grid2">${S.perspectivas.map(p => `<div><h4>${esc(p.nombre)}</h4><p class="ayuda"><i>${esc(p.general || 'Sin objetivo general')}</i></p><ul>${p.objetivos.map(o => `<li><b>${o.id}</b> ${esc(o.objetivo || '—')}</li>`).join('')}</ul></div>`).join('')}</div>
+  </div>`;
+}
+
+function vDofa(){
+  const D = S.dofa;
+  const c = (k, min) => `<span class="contador ${D[k].length >= min ? 'bien' : 'mal'}">${D[k].length} (mín. ${min})</span>`;
+  const celda = (k, tit, min, rows=8) => `<div class="c ${k.length === 1 ? k : 'cruce'}"><h4>${tit} ${c(k, min)}</h4>${ta('dofa.' + k, D[k], {lines:true, rows, label:tit})}</div>`;
+  return `<h2>Matriz DOFA y estrategias cruzadas</h2>
+  <p class="ayuda">Un elemento por línea, redactado como hecho verificable con la sección del caso. Las celdas cruzadas son las estrategias FO, FA, DO y DA (mínimo dos cada una).</p>
+  ${alertasDe('dofa')}
+  <div class="dofa">
+    <div class="c" style="display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--azul)">Matriz de estrategias cruzadas</div>
+    ${celda('O','Oportunidades',5)}${celda('A','Amenazas',5)}
+    ${celda('F','Fortalezas',5)}${celda('FO','Estrategias FO',2,5)}${celda('FA','Estrategias FA',2,5)}
+    ${celda('D','Debilidades',5)}${celda('DO','Estrategias DO',2,5)}${celda('DA','Estrategias DA',2,5)}
+  </div>`;
+}
+
+function vFinanciera(){
+  const anios = S.financiera.anios;
+  const tabla = (filas, tit) => `<div class="tarjeta"><h3>${tit}</h3><div class="tabla-wrap"><table>
+    <thead><tr><th>Concepto</th>${anios.map(a => `<th class="num">${a}</th>`).join('')}</tr></thead><tbody>
+    ${filas.map(f => {
+      if (f[0] === 'h') return `<tr class="cab"><td colspan="4">${f[1]}</td></tr>`;
+      if (f[0] === 't') return `<tr class="total"><td>${f[2]}</td>${anios.map((a, y) => `<td class="num">${f[1] === 'unidades' ? fmt(fin(f[1],y),0) : pesos(fin(f[1],y))}</td>`).join('')}</tr>`;
+      return `<tr><td>${f[2]}</td>${anios.map((a, y) => `<td>${inp(`financiera.v.${f[1]}.${y}`, (S.financiera.v[f[1]] || [])[y] ?? '', {num:true, label:f[2] + ' ' + a})}</td>`).join('')}</tr>`;
+    }).join('')}</tbody></table></div></div>`;
+  const ind = IND_FIN.map(i => {
+    const v = [0,1,2].map(y => i.c(y));
+    const mejora = isFinite(v[0]) && isFinite(v[2]) ? (i.s === 'mas' ? v[0] >= v[2] : v[0] <= v[2]) : null;
+    return `<tr><td><b>${i.n}</b><div class="ayuda">${i.f}</div></td>${v.map(x => `<td class="num">${i.u === '$' ? pesos(x) : fmtVal(x, i.u)}</td>`).join('')}
+      <td>${mejora === null ? '—' : mejora ? '<span style="color:var(--verde);font-weight:700">▲ Mejoró</span>' : '<span style="color:var(--rojo);font-weight:700">▼ Empeoró</span>'}</td></tr>`;
+  }).join('');
+  let lectura = '';
+  if (tieneFinanciera()){
+    const cv = (fin('ventasBrutas',0) / fin('ventasBrutas',2) - 1) * 100, cu = (fin('un',0) / fin('un',2) - 1) * 100;
+    lectura = `<div class="aviso">Entre ${anios[2]} y ${anios[0]} las ventas brutas cambiaron ${fmt(cv,1)} %, pero la utilidad neta cambió ${fmt(cu,1)} %.
+      El costo por unidad subió de ${pesos(fin('costoVentas',2)/fin('unidades',2))} a ${pesos(fin('costoVentas',0)/fin('unidades',0))}, las devoluciones pasaron de ${fmt(fin('devoluciones',2)/fin('ventasBrutas',2)*100,1)} % a ${fmt(fin('devoluciones',0)/fin('ventasBrutas',0)*100,1)} % de las ventas brutas
+      y los gastos no operacionales (financieros) pasaron de ${millones(fin('gastosNoOp',2))} a ${millones(fin('gastosNoOp',0))}. Esas tres causas explican la caída de la utilidad.</div>`;
+  }
+  return `<h2>Información financiera 2024–2026</h2>
+  <p class="ayuda">Estados financieros de la sección 3 del caso (pesos colombianos). Los totales se calculan solos a partir de las filas. Puedes escribir 1.240.000.000 o 1240000000.</p>
+  ${alertasDe('financiera')}
+  <div class="tarjeta"><h3>Indicadores financieros calculados</h3>
+    <div class="tabla-wrap"><table><thead><tr><th>Indicador</th>${anios.map(a => `<th class="num">${a}</th>`).join('')}<th>Tendencia ${anios[2]}→${anios[0]}</th></tr></thead><tbody>${ind}</tbody></table></div>
+    ${lectura}
+    <div class="chart-box" style="margin-top:12px"><canvas id="chFin"></canvas></div>
+  </div>
+  <div class="grid2">${tabla(BAL, 'Balance general a 31 de diciembre')}${tabla(ERES, 'Estado de resultados')}</div>`;
+}
+function chartsFinanciera(){
+  if (!tieneFinanciera()) return;
+  const anios = S.financiera.anios.slice().reverse();
+  const ys = [2,1,0];
+  mkChart('chFin', {type:'line', data:{labels:anios, datasets:[
+    {label:'Margen bruto %', data:ys.map(y => +IND_FIN[0].c(y).toFixed(2)), borderColor:'#0B4F7C', backgroundColor:'#0B4F7C', tension:.25},
+    {label:'Margen operacional %', data:ys.map(y => +IND_FIN[1].c(y).toFixed(2)), borderColor:'#1FA5A0', backgroundColor:'#1FA5A0', tension:.25},
+    {label:'Margen neto %', data:ys.map(y => +IND_FIN[2].c(y).toFixed(2)), borderColor:'#D64545', backgroundColor:'#D64545', tension:.25},
+    {label:'ROE %', data:ys.map(y => +IND_FIN[3].c(y).toFixed(2)), borderColor:'#F2B134', backgroundColor:'#F2B134', tension:.25}
+  ]}, options:{plugins:{tooltip:{callbacks:{label: c => `${c.dataset.label}: ${fmt(c.raw,2)}`}}}, scales:{y:{title:{display:true, text:'%'}}}}});
+}
+
+function vPerspectivas(){
+  const c = calcular();
+  const i = S.perspectivas.findIndex(p => p.id === UI.tab);
+  const p = S.perspectivas[i], cp = c.per[i];
+  const b = `perspectivas.${i}`;
+  const filas = p.objetivos.map((o, j) => {
+    const x = cp.objs[j], q = `${b}.objetivos.${j}`;
+    return `<tr>
+      <td><b>${o.id}</b></td>
+      <td>${ta(q + '.objetivo', o.objetivo, {rows:2, label:o.id + ' objetivo'})}</td>
+      <td>${ta(q + '.meta', o.meta, {rows:2, label:o.id + ' meta'})}</td>
+      <td>${ta(q + '.indicador', o.indicador, {rows:2, label:o.id + ' indicador'})}</td>
+      <td>${sel(q + '.unidad', o.unidad, [['%','%'],['$','$'],['días','días'],['veces','veces'],['rupturas','rupturas'],['unidades','unidades'],['puntos','puntos']], {label:o.id + ' unidad'})}</td>
+      <td>${sel(q + '.sentido', o.sentido, [['mas','Más es mejor ▲'],['menos','Menos es mejor ▼']], {label:o.id + ' sentido'})}</td>
+      <td>${inp(q + '.ideal', o.ideal, {num:true, label:o.id + ' ideal'})}</td>
+      <td>${inp(q + '.actual', o.actual, {num:true, label:o.id + ' actual'})}</td>
+      <td>${inp(q + '.peso', o.peso, {num:true, label:o.id + ' peso'})}</td>
+      <td class="num"><b>${isFinite(x.cumpl) ? fmt(x.cumpl,2) + ' %' : '—'}</b></td>
+      <td class="num"><b>${fmt(x.factor,2)}</b></td>
+      <td style="min-width:170px"><div class="fila" style="flex-wrap:nowrap;gap:4px"><span class="ayuda">🟢≥</span>${inp(q + '.verde', o.verde, {num:true, label:o.id + ' verde desde'})}<span class="ayuda">🟡≥</span>${inp(q + '.amarillo', o.amarillo, {num:true, label:o.id + ' amarillo desde'})}</div>
+        <div class="ayuda">Bueno ≥ ${fmt(o.verde,0)} % · Regular ${fmt(o.amarillo,0)}–${fmt(parseNum(o.verde) - 0.01,2)} % · Malo &lt; ${fmt(o.amarillo,0)} %</div></td>
+      <td>${pill(x.sem)}</td></tr>`;
+  }).join('');
+  return `<h2>Perspectivas del BSC</h2>
+  <p class="ayuda">Tres objetivos por perspectiva. <b>Ideal</b> = meta 2027; <b>actual</b> = dato real 2026. % de cumplimiento = actual/ideal (más es mejor) o ideal/actual (menos es mejor), con tope de 100 %. Factor homogéneo = % cumplimiento × peso / 100.</p>
+  <div class="tabs">${S.perspectivas.map((q, k) => `<button data-action="tab" data-tab="${q.id}" class="${q.id === UI.tab ? 'activo' : ''}">${esc(q.nombre)} · ${fmt(c.per[k].res,1)}</button>`).join('')}</div>
+  ${alertasDe('perspectivas', p.id)}
+  <div class="tarjeta borde-${cp.sem}">
+    <div class="grid3">
+      <div class="campo"><label>Peso de la perspectiva en el cuadro (%)</label>${inp(b + '.peso', p.peso, {num:true, label:'Peso perspectiva'})}</div>
+      <div class="campo"><label>Semáforo de la perspectiva: verde desde</label>${inp(b + '.verde', p.verde, {num:true, label:'Verde perspectiva'})}</div>
+      <div class="campo"><label>Amarillo desde (por debajo: rojo)</label>${inp(b + '.amarillo', p.amarillo, {num:true, label:'Amarillo perspectiva'})}</div>
+    </div>
+    <div class="grid2">
+      <div class="campo"><label>Objetivo general de la perspectiva *</label>${ta(b + '.general', p.general, {rows:2, label:'Objetivo general'})}</div>
+      <div class="campo"><label>Justificación de los tres objetivos escogidos</label>${ta(b + '.justificacion', p.justificacion, {rows:3, label:'Justificación'})}</div>
+    </div>
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>Id</th><th>Objetivo estratégico *</th><th>Meta</th><th>Indicador *</th><th>Unidad</th><th>Sentido</th><th>Ideal 2027 *</th><th>Actual 2026 *</th><th>Peso *</th><th class="num">% cumpl.</th><th class="num">Factor homogéneo</th><th>Rangos (% cumplimiento)</th><th>Semáforo</th></tr></thead>
+      <tbody>${filas}
+        <tr class="total"><td colspan="8">TOTAL PERSPECTIVA</td><td class="num" style="color:${Math.abs(cp.sumPeso-100) > 0.01 ? 'var(--rojo)' : 'inherit'}">${fmt(cp.sumPeso,2)}</td><td></td><td class="num">${fmt(cp.res,2)}</td><td></td><td>${pill(cp.sem)}</td></tr>
+      </tbody></table></div>
+    <p class="ayuda">El resultado de la perspectiva (${fmt(cp.res,2)} puntos) aporta ${fmt(cp.aporte,2)} puntos al puntaje global por su peso de ${fmt(p.peso,0)} %.</p>
+  </div>`;
+}
+
+function interpretacion(sem){
+  return {verde:'La estrategia avanza como se esperaba; hay que sostener las iniciativas.',
+    amarillo:'Hay avances, pero se necesitan acciones correctivas para llegar a la meta.',
+    rojo:'La estrategia no se está cumpliendo; se necesitan acciones inmediatas.',
+    gris:'Faltan datos para calcular el resultado.'}[sem];
+}
+function vCuadro(){
+  const c = calcular();
+  const sumP = c.per.reduce((s, x) => s + (isFinite(x.peso) ? x.peso : 0), 0);
+  return `<h2>Cuadro de mando</h2>
+  <p class="ayuda">Resultado ponderado de cada perspectiva y del total. Puntaje global = Σ (resultado × peso de la perspectiva / 100).</p>
+  ${alertasDe('cuadro')}
+  <div class="tarjeta">
+    <div class="tabla-wrap"><table>
+      <thead><tr><th>Perspectiva</th><th class="num">Peso (%)</th><th class="num">Resultado (0-100)</th><th class="num">Aporte ponderado</th><th>Semáforo</th><th>Interpretación</th></tr></thead>
+      <tbody>${c.per.map((x, i) => `<tr><td><b>${esc(x.p.nombre)}</b></td><td style="max-width:110px">${inp(`perspectivas.${i}.peso`, x.p.peso, {num:true, label:'Peso ' + x.p.nombre})}</td>
+        <td class="num">${fmt(x.res,2)}</td><td class="num">${fmt(x.aporte,2)}</td><td>${pill(x.sem)}</td><td class="ayuda">${interpretacion(x.sem)}</td></tr>`).join('')}
+      <tr class="total"><td>PUNTAJE GLOBAL</td><td class="num" style="color:${Math.abs(sumP-100) > 0.01 ? 'var(--rojo)' : 'inherit'}">${fmt(sumP,2)}</td><td></td><td class="num">${fmt(c.global,2)}</td><td>${pill(c.sem)}</td><td>${interpretacion(c.sem)}</td></tr>
+      </tbody></table></div>
+    <h3 style="margin-top:14px">Rangos del semáforo global</h3>
+    <div class="grid3">
+      <div class="campo"><label>Verde desde (puntos)</label>${inp('global.verde', S.global.verde, {num:true, label:'Verde global'})}</div>
+      <div class="campo"><label>Amarillo desde (puntos)</label>${inp('global.amarillo', S.global.amarillo, {num:true, label:'Amarillo global'})}</div>
+      <div class="campo"><label>Rojo</label><input value="Menos de ${esc(fmt(S.global.amarillo,0))} puntos" disabled></div>
+    </div>
+  </div>
+  <div class="tarjeta"><h3>Detalle por indicador</h3>${tablaDetalle(c, 'todas')}</div>
+  <div class="tarjeta"><h3>Hallazgos y conclusiones del equipo</h3>
+    <p class="ayuda">Se suman a los hallazgos automáticos del informe.</p>
+    ${ta('hallazgos', S.hallazgos, {rows:5, ph:'Escriban aquí la interpretación del equipo…', label:'Hallazgos del equipo'})}
+  </div>`;
+}
+function tablaDetalle(c, filtro){
+  const per = c.per.filter(x => filtro === 'todas' || x.p.id === filtro);
+  return `<div class="tabla-wrap"><table><thead><tr><th>Id</th><th>Perspectiva</th><th>Objetivo</th><th>Indicador</th><th>Sentido</th><th class="num">Ideal</th><th class="num">${c.periodo === 'base' ? 'Actual 2026' : 'Valor ' + esc(S.series.meses[c.periodo] || '')}</th><th class="num">% cumpl.</th><th class="num">Peso</th><th class="num">Factor</th><th>Semáforo</th></tr></thead><tbody>
+  ${per.flatMap(x => x.objs).map(x => `<tr title="${esc(x.o.meta)}"><td><b>${x.o.id}</b></td><td>${esc(x.p.nombre)}</td><td>${esc(x.o.objetivo)}</td><td>${esc(x.o.indicador)}</td><td>${x.o.sentido === 'menos' ? '▼ Menos' : '▲ Más'}</td>
+    <td class="num">${fmtVal(x.o.ideal, x.o.unidad)}</td><td class="num">${fmtVal(x.valor, x.o.unidad)}</td><td class="num">${fmt(x.cumpl,2)} %</td><td class="num">${fmt(x.peso,0)}</td><td class="num">${fmt(x.factor,2)}</td><td>${pill(x.sem)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+function vFichas(){
+  return `<h2>Fichas técnicas de los indicadores</h2>
+  <p class="ayuda">El objetivo, la meta y el indicador se toman de Perspectivas. Completa el resto de la ficha.</p>
+  <div class="grid2">${S.perspectivas.map((p, i) => p.objetivos.map((o, j) => {
+    const q = `perspectivas.${i}.objetivos.${j}.ficha`;
+    return `<div class="tarjeta ficha" style="border-left-color:${PERSP[i].color}">
+      <h3>${o.id} · ${esc(o.indicador || 'Indicador sin nombre')}</h3>
+      <div class="meta"><b>Perspectiva:</b> ${esc(p.nombre)}<br><b>Objetivo estratégico:</b> ${esc(o.objetivo || '—')}<br><b>Meta:</b> ${esc(o.meta || '—')}<br>
+        <b>Sentido:</b> ${o.sentido === 'menos' ? 'menos es mejor' : 'más es mejor'} · <b>Ideal:</b> ${fmtVal(o.ideal, o.unidad)} · <b>Actual 2026:</b> ${fmtVal(o.actual, o.unidad)}</div>
+      <div class="campo"><label>Propósito</label>${ta(q + '.proposito', o.ficha.proposito, {rows:2, label:o.id + ' propósito'})}</div>
+      <div class="campo"><label>Fórmula</label>${inp(q + '.formula', o.ficha.formula, {label:o.id + ' fórmula'})}</div>
+      <div class="grid2">
+        <div class="campo"><label>Frecuencia</label>${sel(q + '.frecuencia', o.ficha.frecuencia, [['Diaria','Diaria'],['Semanal','Semanal'],['Mensual','Mensual'],['Trimestral','Trimestral'],['Semestral','Semestral'],['Anual','Anual']], {label:o.id + ' frecuencia'})}</div>
+        <div class="campo"><label>Responsable</label>${inp(q + '.responsable', o.ficha.responsable, {label:o.id + ' responsable'})}</div>
+      </div>
+      <div class="campo"><label>Fuente de datos</label>${inp(q + '.fuente', o.ficha.fuente, {label:o.id + ' fuente'})}</div>
+      <div class="campo"><label>Qué hace (acción ante el resultado)</label>${ta(q + '.accion', o.ficha.accion, {rows:2, label:o.id + ' acción'})}</div>
+      <div class="campo"><label>Observaciones</label>${ta(q + '.observaciones', o.ficha.observaciones, {rows:2, label:o.id + ' observaciones'})}</div>
+    </div>`;
+  }).join('')).join('')}</div>`;
+}
+
+function valorAnual(o, per){
+  if (per === '2026') return o.actual;
+  if (per === 'ult'){ const s = S.series.valores[o.id]; return s && s.length ? s[s.length - 1] : undefined; }
+  return o.hist[per];
+}
+function vTendencias(){
+  const opts = [['2024','2024'],['2025','2025'],['2026','2026 (actual)']];
+  if (S.series.meses.length) opts.push(['ult', 'Último mes cargado (' + S.series.meses[S.series.meses.length - 1] + ')']);
+  const selU = (k) => `<select data-ui="${k}" aria-label="${k}">${opts.map(([v,t]) => `<option value="${v}" ${UI[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+  const tablas = S.perspectivas.map((p, i) => `<div class="tarjeta"><h3>${esc(p.nombre)}</h3><div class="tabla-wrap"><table>
+    <thead><tr><th>Indicador</th><th>Sentido</th><th class="num">2024</th><th class="num">2025</th><th class="num">2026</th><th class="num">Valor base</th><th class="num">Valor actual</th><th class="num">Variación</th><th class="num">Var. %</th><th>Tendencia</th></tr></thead><tbody>
+    ${p.objetivos.map((o, j) => {
+      const b = parseNum(valorAnual(o, UI.tendBase)), a = parseNum(valorAnual(o, UI.tendComp));
+      const d = a - b, dp = b !== 0 ? d / Math.abs(b) * 100 : NaN;
+      let t = '—';
+      if (isFinite(d)) t = d === 0 ? 'Igual' : ((o.sentido === 'menos') === (d < 0) ? '<span style="color:var(--verde);font-weight:700">▲ Mejora</span>' : '<span style="color:var(--rojo);font-weight:700">▼ Empeora</span>');
+      return `<tr><td><b>${o.id}</b> ${esc(o.indicador)}</td><td>${o.sentido === 'menos' ? '▼ Menos' : '▲ Más'}</td>
+        <td>${inp(`perspectivas.${i}.objetivos.${j}.hist.2024`, o.hist['2024'], {num:true, label:o.id + ' 2024'})}</td>
+        <td>${inp(`perspectivas.${i}.objetivos.${j}.hist.2025`, o.hist['2025'], {num:true, label:o.id + ' 2025'})}</td>
+        <td class="num">${fmtVal(o.actual, o.unidad)}</td><td class="num">${fmtVal(b, o.unidad)}</td><td class="num">${fmtVal(a, o.unidad)}</td>
+        <td class="num">${isFinite(d) ? (d > 0 ? '+' : '') + fmt(d,2) : '—'}</td><td class="num">${isFinite(dp) ? (dp > 0 ? '+' : '') + fmt(dp,1) + ' %' : '—'}</td><td>${t}</td></tr>`;
+    }).join('')}</tbody></table></div></div>`).join('');
+  return `<h2>Tendencias</h2>
+  <p class="ayuda">Tres indicadores por perspectiva comparados entre dos periodos. Los valores 2024 y 2025 salen de las tablas anuales del caso; 2026 es el valor actual de Perspectivas.</p>
+  ${alertasDe('tendencias')}
+  <div class="tarjeta fila"><label><b>Periodo base</b> ${selU('tendBase')}</label><label><b>Periodo de comparación</b> ${selU('tendComp')}</label></div>
+  ${tablas}
+  <div class="tarjeta"><div class="fila" style="justify-content:space-between"><h3 style="margin:0">Evolución de un indicador</h3>
+    <select data-ui="indAnual" aria-label="Indicador" style="max-width:360px">${todosObjetivos().map(({o}) => `<option value="${o.id}" ${UI.indAnual === o.id ? 'selected' : ''}>${o.id} · ${esc(o.indicador)}</option>`).join('')}</select></div>
+    <div class="chart-box"><canvas id="chTendAnual"></canvas></div>
+    ${S.series.prueba ? '<p class="ayuda"><span class="etiqueta-prueba">PRUEBA</span> Los meses de 2027 son datos de prueba, no datos del caso.</p>' : ''}
+  </div>`;
+}
+function chartsTendencias(){
+  const x = buscarObj(UI.indAnual); if (!x) return;
+  const o = x.o;
+  const labels = ['2024','2025','2026', ...S.series.meses];
+  const datos = [o.hist['2024'], o.hist['2025'], o.actual, ...(S.series.valores[o.id] || [])].map(v => esNum(v) ? parseNum(v) : null);
+  mkChart('chTendAnual', {type:'line', data:{labels, datasets:[
+    {label:o.indicador + ' (' + o.unidad + ')', data:datos, borderColor:'#0B4F7C', backgroundColor:'#0B4F7C', tension:.2, pointRadius:4,
+      segment:{borderDash: c => c.p0DataIndex >= 2 && S.series.prueba ? [5,4] : undefined}},
+    {label:'Meta 2027 (ideal)', data:labels.map(() => parseNum(o.ideal)), borderColor:'#2E9E5B', borderDash:[6,4], pointRadius:0}
+  ]}, options:{plugins:{tooltip:{callbacks:{label: c => `${c.dataset.label}: ${fmtVal(c.raw, o.unidad)}`}}}}});
+}
+
+/* ---------- Mapa causa-efecto (SVG) ---------- */
+function partir(txt, n){
+  const pal = String(txt || '').split(/\s+/); const l = []; let cur = '';
+  pal.forEach(w => { if ((cur + ' ' + w).trim().length > n){ if (cur) l.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+  if (cur) l.push(cur);
+  return l.slice(0,3);
+}
+function svgMapa(c){
+  const W = 980, LH = 140, BW = 240, BH = 78, X0 = 170;
+  const pos = {};
+  S.perspectivas.forEach((p, i) => p.objetivos.forEach((o, j) => { pos[o.id] = {x: X0 + j * 270, y: i * LH + 30, i, j}; }));
+  const res = {}; c.per.forEach(x => x.objs.forEach(y => res[y.o.id] = y));
+  let flechas = '';
+  S.relaciones.forEach(([a, b]) => {
+    const A = pos[a], B = pos[b]; if (!A || !B) return;
+    let d;
+    if (A.i === B.i){
+      const izq = A.x < B.x ? A : B, der = A.x < B.x ? B : A;
+      const sx = A === izq ? izq.x + BW : der.x, ex = A === izq ? der.x - 6 : izq.x + BW + 6, yy = A.y + BH / 2;
+      d = `M${sx},${yy} L${ex},${yy}`;
+      if (Math.abs(A.j - B.j) > 1) d = `M${A.x + BW/2},${A.y} C${A.x + BW/2},${A.y - 30} ${B.x + BW/2},${B.y - 30} ${B.x + BW/2},${B.y - 6}`;
+    } else {
+      const sx = A.x + BW / 2, sy = A.i > B.i ? A.y : A.y + BH, ex = B.x + BW / 2, ey = A.i > B.i ? B.y + BH + 6 : B.y - 6;
+      const k = (sy - ey) / 2;
+      d = `M${sx},${sy} C${sx},${sy - k} ${ex},${ey + k} ${ex},${ey}`;
+    }
+    flechas += `<path d="${d}" fill="none" stroke="#55636E" stroke-width="2" marker-end="url(#punta)" opacity=".75"><title>${a} → ${b}</title></path>`;
+  });
+  let cajas = '';
+  S.perspectivas.forEach((p, i) => {
+    cajas += `<rect x="0" y="${i * LH + 8}" width="${W}" height="${LH - 16}" rx="14" fill="${['#EAF2F8','#E6F6F5','#FCF1E3','#F1EDF7'][i]}"/>
+      <text x="16" y="${i * LH + 70}" font-size="15" font-weight="700" fill="${PERSP[i].color}">${partir(p.nombre, 14).map((t, k) => `<tspan x="16" dy="${k ? 18 : 0}">${esc(t)}</tspan>`).join('')}</text>`;
+    p.objetivos.forEach(o => {
+      const P = pos[o.id], r = res[o.id], col = SEM_COLOR[r ? r.sem : 'gris'];
+      cajas += `<g><title>${o.id}: ${esc(o.objetivo)} · cumplimiento ${fmt(r && r.cumpl,1)} %</title>
+        <rect x="${P.x}" y="${P.y}" width="${BW}" height="${BH}" rx="10" fill="#fff" stroke="${col}" stroke-width="3"/>
+        <circle cx="${P.x + BW - 14}" cy="${P.y + 14}" r="7" fill="${col}"/>
+        <text x="${P.x + 10}" y="${P.y + 20}" font-size="13" font-weight="700" fill="#0B4F7C">${o.id} · ${fmt(r && r.cumpl,0)} %</text>
+        <text x="${P.x + 10}" y="${P.y + 38}" font-size="12.5" fill="#1D2B36">${partir(o.objetivo || '—', 34).map((t, k) => `<tspan x="${P.x + 10}" dy="${k ? 15 : 0}">${esc(t)}</tspan>`).join('')}</text></g>`;
+    });
+  });
+  return `<svg viewBox="0 0 ${W} ${LH * 4}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa causa-efecto">
+    <defs><marker id="punta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#55636E"/></marker></defs>
+    ${cajas}${flechas}</svg>`;
+}
+function vMapa(){
+  const c = calcular();
+  const op = todosObjetivos().map(({o}) => `<option value="${o.id}">${o.id} · ${esc((o.objetivo || '').slice(0,45))}</option>`).join('');
+  return `<h2>Mapa causa-efecto</h2>
+  <p class="ayuda">Los objetivos de aprendizaje impulsan los de procesos, estos los de cliente y estos los financieros. El color del borde es el semáforo de cada objetivo.</p>
+  <div class="tarjeta mapa">${svgMapa(c)}</div>
+  <div class="tarjeta"><h3>Relaciones causa-efecto (${S.relaciones.length})</h3>
+    <div class="fila" style="margin-bottom:10px"><select id="relDe" aria-label="Desde" style="max-width:300px">${op}</select><span>→ impulsa →</span><select id="relA" aria-label="Hacia" style="max-width:300px">${op}</select><button class="btn" data-action="addRel">Agregar relación</button></div>
+    <div class="tabla-wrap"><table><thead><tr><th>Causa</th><th>Efecto</th><th></th></tr></thead><tbody>
+    ${S.relaciones.map(([a, b], k) => { const A = buscarObj(a), B = buscarObj(b); return `<tr><td><b>${a}</b> ${esc(A ? A.o.objetivo : '')}</td><td><b>${b}</b> ${esc(B ? B.o.objetivo : '')}</td><td><button class="btn sec chico" data-action="delRel" data-i="${k}">Quitar</button></td></tr>`; }).join('') || '<tr><td colspan="3" class="ayuda">Sin relaciones. Agrega la primera arriba.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+
+/* ---------- Dashboard ---------- */
+function vDashboard(){
+  const c = calcular(UI.periodo);
+  const opP = [['base','Línea base: cierre 2026']].concat(S.series.meses.map((m, k) => [String(k), 'Mes ' + m]));
+  const objsF = c.per.filter(x => UI.filtro === 'todas' || x.p.id === UI.filtro).flatMap(x => x.objs);
+  if (!objsF.find(x => x.o.id === UI.indTend) && objsF.length) UI.indTend = objsF[0].o.id;
+  return `<h2>Dashboard interactivo</h2>
+  ${S.series.prueba ? `<div class="aviso"><span class="etiqueta-prueba">DATOS DE PRUEBA</span> Las series mensuales de 2027 se generaron para demostrar el tablero; <b>no son datos del caso</b>. Reemplázalas con un CSV real en la sección Datos.</div>` : ''}
+  <div class="tarjeta fila">
+    <label><b>Periodo</b> <select data-ui="periodo" aria-label="Periodo" style="width:auto">${opP.map(([v,t]) => `<option value="${v}" ${String(UI.periodo) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label><b>Perspectiva</b> <select data-ui="filtro" aria-label="Filtro por perspectiva" style="width:auto"><option value="todas">Todas</option>${S.perspectivas.map(p => `<option value="${p.id}" ${UI.filtro === p.id ? 'selected' : ''}>${esc(p.nombre)}</option>`).join('')}</select></label>
+    <span class="ayuda">Pasa el cursor (o toca) sobre las tarjetas y las gráficas para ver el detalle.</span>
+  </div>
+  <div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px">
+    <div class="kpi global" title="${esc(interpretacion(c.sem))}"><div class="tit">Puntaje global ponderado</div><div class="val">${fmt(c.global,1)}</div><div class="sub">${pill(c.sem)} · ${esc(etiquetaPeriodo(UI.periodo))}</div></div>
+    ${c.per.map(x => `<div class="kpi borde-${x.sem} ${UI.filtro === x.p.id ? 'sel' : ''}" data-action="filtrar" data-p="${x.p.id}" style="cursor:pointer"
+      title="${esc(x.p.nombre)}: ${x.objs.map(y => `${y.o.id} ${fmt(y.cumpl,0)} %`).join(' · ')}. Peso ${fmt(x.peso,0)} %, aporte ${fmt(x.aporte,2)} puntos.">
+      <div class="tit">${esc(x.p.nombre)} · ${fmt(x.peso,0)} %</div><div class="val">${fmt(x.res,1)}</div><div class="sub">${pill(x.sem)} Aporte ${fmt(x.aporte,1)} pts</div></div>`).join('')}
+  </div>
+  <div class="grid2">
+    <div class="tarjeta"><h3>Comparación de las cuatro perspectivas</h3><div class="chart-box"><canvas id="chPersp"></canvas></div><p class="ayuda">Líneas punteadas: rangos del semáforo global (verde y amarillo).</p></div>
+    <div class="tarjeta"><h3>Cumplimiento por indicador ${UI.filtro !== 'todas' ? '· ' + esc(S.perspectivas.find(p => p.id === UI.filtro).nombre) : ''}</h3><div class="chart-box"><canvas id="chInd"></canvas></div></div>
+  </div>
+  <div class="tarjeta">
+    <div class="fila" style="justify-content:space-between"><h3 style="margin:0">Tendencia mensual 2027</h3>
+      <select data-ui="indTend" aria-label="Indicador de la tendencia" style="max-width:380px">${objsF.map(x => `<option value="${x.o.id}" ${UI.indTend === x.o.id ? 'selected' : ''}>${x.o.id} · ${esc(x.o.indicador)}</option>`).join('')}</select></div>
+    ${S.series.meses.length ? '<div class="chart-box alto"><canvas id="chTend"></canvas></div>' : '<div class="aviso">Aún no hay series mensuales. Cárgalas desde un archivo CSV en la sección <a href="#datos">Datos</a>.</div>'}
+  </div>
+  <div class="tarjeta"><h3>Detalle de indicadores</h3>${tablaDetalle(c, UI.filtro)}</div>`;
+}
+function chartsDashboard(){
+  const c = calcular(UI.periodo);
+  mkChart('chPersp', cfgPerspectivas(c));
+  const objs = c.per.filter(x => UI.filtro === 'todas' || x.p.id === UI.filtro).flatMap(x => x.objs);
+  mkChart('chInd', cfgIndicadores(objs));
+  const x = buscarObj(UI.indTend);
+  if (x && S.series.meses.length){
+    const o = x.o, serie = (S.series.valores[o.id] || []).map(v => esNum(v) ? parseNum(v) : null);
+    mkChart('chTend', {type:'line', data:{labels:S.series.meses, datasets:[
+      {label:'Valor mensual', data:serie, borderColor:'#0B4F7C', backgroundColor:serie.map(v => SEM_COLOR[semaforo(cumplimiento(o, v), o.verde, o.amarillo)]), pointRadius:6, pointHoverRadius:8, tension:.25, fill:false},
+      {label:'Meta 2027 (ideal)', data:S.series.meses.map(() => parseNum(o.ideal)), borderColor:'#2E9E5B', borderDash:[6,4], pointRadius:0},
+      {label:'Línea base 2026', data:S.series.meses.map(() => parseNum(o.actual)), borderColor:'#D64545', borderDash:[2,4], pointRadius:0}
+    ]}, options:{interaction:{mode:'index', intersect:false}, scales:{y:{title:{display:true, text:o.unidad}}},
+      plugins:{title:{display:true, text:`${o.id} · ${o.indicador} (${o.sentido === 'menos' ? 'menos es mejor' : 'más es mejor'})`},
+        tooltip:{callbacks:{label: c2 => `${c2.dataset.label}: ${fmtVal(c2.raw, o.unidad)}`,
+          afterBody: it => { const v = serie[it[0].dataIndex]; const cu = cumplimiento(o, v); return [`Cumplimiento: ${fmt(cu,1)} % (${SEM_TXT[semaforo(cu, o.verde, o.amarillo)]})`]; }}}}}});
+  }
+}
+
+/* ---------- Plan de acción ---------- */
+function vPlan(){
+  const c = calcular();
+  const res = {}; c.per.forEach(x => x.objs.forEach(y => res[y.o.id] = y));
+  const total = S.plan.reduce((s, x) => s + (esNum(x.costo) ? parseNum(x.costo) : 0), 0);
+  const pres = parseNum(S.presupuesto), ok = total <= pres;
+  const sinIni = Object.values(res).filter(y => (y.sem === 'rojo' || y.sem === 'amarillo') && !S.plan.some(p => p.objetivo === y.o.id));
+  const op = todosObjetivos().map(({o}) => [o.id, `${o.id} · ${(o.objetivo || '').slice(0,40)} (${SEM_TXT[res[o.id] ? res[o.id].sem : 'gris']})`]);
+  return `<h2>Plan de acción 2027</h2>
+  <p class="ayuda">Al menos una iniciativa por cada objetivo en rojo o amarillo, con responsable, costo, plazo y resultado esperado. El costo total no puede pasar del presupuesto de inversión. Los costos precargados son estimaciones del equipo, no cifras del caso.</p>
+  ${alertasDe('plan')}
+  <div class="grid3" style="margin-bottom:12px">
+    <div class="kpi"><div class="tit">Costo total del plan</div><div class="val" style="font-size:1.6rem">${millones(total)}</div><div class="sub">${S.plan.length} iniciativas</div></div>
+    <div class="kpi"><div class="tit">Presupuesto de inversión 2027</div><div style="margin:6px 0">${inp('presupuesto', S.presupuesto, {num:true, label:'Presupuesto'})}</div><div class="sub">Máximo de la junta: $450 millones</div></div>
+    <div class="kpi ${ok ? 'borde-verde' : 'borde-rojo'}"><div class="tit">Disponible</div><div class="val" style="font-size:1.6rem;color:${ok ? 'var(--verde)' : 'var(--rojo)'}">${millones(pres - total)}</div><div class="sub">${ok ? 'Dentro del presupuesto' : 'Supera el presupuesto'}</div></div>
+  </div>
+  ${sinIni.length ? `<div class="aviso">Objetivos en rojo o amarillo sin iniciativa: ${sinIni.map(y => `<b>${y.o.id}</b> (${esc(y.o.objetivo)})`).join(', ')}.</div>` : '<div class="aviso ok">Todos los objetivos en rojo o amarillo tienen al menos una iniciativa.</div>'}
+  <div class="tarjeta"><div class="tabla-wrap"><table>
+    <thead><tr><th>#</th><th>Objetivo</th><th>Iniciativa estratégica *</th><th>Responsable *</th><th>Costo ($)</th><th>Plazo</th><th>Resultado esperado</th><th></th></tr></thead><tbody>
+    ${S.plan.map((x, k) => `<tr><td>${k+1}</td><td style="min-width:170px">${sel(`plan.${k}.objetivo`, x.objetivo, op, {label:'Objetivo fila ' + (k+1)})}</td>
+      <td style="min-width:220px">${ta(`plan.${k}.iniciativa`, x.iniciativa, {rows:2, label:'Iniciativa ' + (k+1)})}</td>
+      <td style="min-width:140px">${inp(`plan.${k}.responsable`, x.responsable, {label:'Responsable ' + (k+1)})}</td>
+      <td>${inp(`plan.${k}.costo`, x.costo, {num:true, label:'Costo ' + (k+1)})}</td>
+      <td style="min-width:110px">${inp(`plan.${k}.plazo`, x.plazo, {label:'Plazo ' + (k+1)})}</td>
+      <td style="min-width:200px">${ta(`plan.${k}.resultado`, x.resultado, {rows:2, label:'Resultado ' + (k+1)})}</td>
+      <td><button class="btn sec chico" data-action="delPlan" data-i="${k}">Quitar</button></td></tr>`).join('')}
+    <tr class="total"><td colspan="4">TOTAL</td><td class="num" style="color:${ok ? 'inherit' : 'var(--rojo)'}">${pesos(total)}</td><td colspan="3"></td></tr>
+    </tbody></table></div>
+    <button class="btn" style="margin-top:10px" data-action="addPlan">+ Agregar iniciativa</button>
+  </div>`;
+}
+
+/* ---------- Datos ---------- */
+function vDatos(){
+  const s = S.series;
+  return `<h2>Datos: guardar, exportar e importar</h2>
+  <div class="grid2">
+    <div class="tarjeta"><h3>Datos del BSC</h3>
+      <p class="ayuda">Todo lo que escribes se guarda solo en este navegador (localStorage). Para compartirlo con tu equipo, exporta un archivo JSON e impórtalo en otro computador.</p>
+      <div class="fila">
+        <button class="btn sol" data-action="precargar">Precargar datos del caso</button>
+        <button class="btn" data-action="exportJson">Exportar JSON</button>
+        <button class="btn sec" data-action="importJson">Importar JSON</button>
+        <button class="btn" data-action="exportExcel">Exportar a Excel</button>
+        <button class="btn peligro" data-action="borrarTodo">Borrar todo</button>
+      </div>
+    </div>
+    <div class="tarjeta"><h3>Series mensuales (CSV)</h3>
+      <p class="ayuda">Formato: primera columna <code>mes</code> (AAAA-MM) y una columna por indicador con su código (F1…A3). Separador coma o punto y coma. Las líneas que empiezan con # se ignoran.</p>
+      <pre style="background:#F4F8FB;padding:8px;border-radius:8px;overflow:auto;font-size:.8rem">mes,F1,F2,F3,C1,C2,C3,P1,P2,P3,A1,A2,A3
+2027-01,1.33,7.45,1844,82.4,79.5,9.2,4.23,60,37,49.7,26.9,45</pre>
+      <div class="fila"><button class="btn" data-action="cargarCsv">Cargar CSV</button><button class="btn sec" data-action="plantillaCsv">Descargar plantilla CSV</button><button class="btn sec" data-action="borrarSeries">Borrar series</button></div>
+      <p class="ayuda" style="margin-top:8px"><b>Origen actual:</b> ${esc(s.origen || 'sin series')} ${s.prueba ? '<span class="etiqueta-prueba">DATOS DE PRUEBA</span>' : ''} · ${s.meses.length} meses</p>
+    </div>
+  </div>
+  ${s.meses.length ? `<div class="tarjeta"><h3>Series cargadas</h3><div class="tabla-wrap"><table><thead><tr><th>Mes</th>${todosObjetivos().map(({o}) => `<th class="num">${o.id}</th>`).join('')}</tr></thead><tbody>
+    ${s.meses.map((m, k) => `<tr><td>${esc(m)}</td>${todosObjetivos().map(({o}) => `<td class="num">${fmt((s.valores[o.id] || [])[k], 2)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : ''}`;
+}
+
+/* ---------- Informe ejecutivo ---------- */
+function hallazgosAuto(c){
+  const h = [];
+  if (isFinite(c.global)) h.push(`El puntaje global del BSC es de ${fmt(c.global,1)} puntos sobre 100 (${SEM_TXT[c.sem].toLowerCase()}). ${interpretacion(c.sem)}`);
+  const ord = c.per.filter(x => isFinite(x.res)).slice().sort((a, b) => b.res - a.res);
+  if (ord.length > 1) h.push(`La perspectiva más fuerte es ${ord[0].p.nombre} (${fmt(ord[0].res,1)} puntos) y la más débil es ${ord[ord.length-1].p.nombre} (${fmt(ord[ord.length-1].res,1)} puntos).`);
+  const rojos = c.per.flatMap(x => x.objs).filter(x => x.sem === 'rojo');
+  if (rojos.length) h.push(`${rojos.length} de 12 indicadores están en rojo: ${rojos.map(x => `${x.o.indicador} (${fmt(x.cumpl,0)} %)`).join('; ')}.`);
+  const verdes = c.per.flatMap(x => x.objs).filter(x => x.sem === 'verde');
+  if (verdes.length) h.push(`En verde: ${verdes.map(x => `${x.o.indicador} (${fmt(x.cumpl,0)} %)`).join('; ')}.`);
+  if (tieneFinanciera()){
+    const a = S.financiera.anios;
+    h.push(`Entre ${a[2]} y ${a[0]} las ventas brutas crecieron ${fmt((fin('ventasBrutas',0)/fin('ventasBrutas',2)-1)*100,1)} %, pero la utilidad neta cayó ${fmt((1-fin('un',0)/fin('un',2))*100,1)} %; el margen neto pasó de ${fmt(IND_FIN[2].c(2),2)} % a ${fmt(IND_FIN[2].c(0),2)} % y la rentabilidad del patrimonio de ${fmt(IND_FIN[3].c(2),2)} % a ${fmt(IND_FIN[3].c(0),2)} %.`);
+  }
+  const emp = todosObjetivos().filter(({o}) => { const b = parseNum(o.hist['2024']), a = parseNum(o.actual); return isFinite(a) && isFinite(b) && (o.sentido === 'menos' ? a > b : a < b); });
+  if (emp.length) h.push(`${emp.length} de los 12 indicadores empeoraron entre 2024 y 2026, lo que confirma que la empresa creció en volumen sin ordenar sus procesos.`);
+  const total = S.plan.reduce((s, x) => s + (esNum(x.costo) ? parseNum(x.costo) : 0), 0);
+  h.push(`El plan de acción tiene ${S.plan.length} iniciativas por ${millones(total)}, ${total <= parseNum(S.presupuesto) ? 'dentro' : 'por encima'} del presupuesto de inversión de ${millones(S.presupuesto)}.`);
+  return h;
+}
+async function imgChart(cfg, w=860, h=360){
+  if (!hayChart()) return '';
+  const zona = $('#zonaRender');
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  zona.appendChild(cv);
+  cfg.options = Object.assign({}, cfg.options, {animation:false, responsive:false, maintainAspectRatio:false, devicePixelRatio:2});
+  const ch = new Chart(cv, cfg);
+  const url = ch.toBase64Image('image/png', 1);
+  ch.destroy(); cv.remove();
+  return url;
+}
+async function construirInforme(){
+  const c = calcular(UI.periodo);
+  const d = S.direccionamiento, D = S.dofa;
+  const lista = arr => arr && arr.length ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="ayuda">Sin información.</p>';
+  const integrantes = String(S.empresa.integrantes || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const img1 = await imgChart(cfgPerspectivas(c, false));
+  const img2 = await imgChart(cfgIndicadores(c.per.flatMap(x => x.objs), false), 860, 440);
+  const total = S.plan.reduce((s, x) => s + (esNum(x.costo) ? parseNum(x.costo) : 0), 0);
+  const res = {}; c.per.forEach(x => x.objs.forEach(y => res[y.o.id] = y));
+  const alertas = validar().filter(a => a.t === 'error');
+  return `
+  <div class="fila no-print" style="margin-bottom:12px"><button class="btn sol" data-action="imprimir">🖨️ Imprimir o guardar en PDF</button><button class="btn sec" data-action="informe">Actualizar informe</button>
+    <span class="ayuda">En el diálogo de impresión elige «Guardar como PDF».</span></div>
+  ${alertas.length ? `<div class="aviso error no-print">Hay ${alertas.length} alertas de validación; revisa el botón ⚠ antes de entregar.</div>` : ''}
+  <div class="hoja portada-inf">
+    <svg width="120" height="120" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0B4F7C"/><path d="M32 10c6 9 12 16 12 23a12 12 0 0 1-24 0c0-7 6-14 12-23z" fill="#fff"/><path d="M4 42c7-4 13-4 19 0s12 4 18 0 12-4 19 0v2a30 30 0 0 1-56 0z" fill="#1FA5A0"/></svg>
+    <h1>${esc(S.empresa.nombre)}</h1>
+    <h2 style="border:0">Informe ejecutivo · Balanced Scorecard 2027</h2>
+    <p><b>Periodo medido:</b> ${esc(etiquetaPeriodo(UI.periodo))}</p>
+    <p style="font-size:1.4rem;margin:24px 0">Puntaje global: <b>${fmt(c.global,1)} / 100</b> ${pill(c.sem)}</p>
+    <p><b>Equipo consultor ${esc(S.empresa.grupo)}</b><br>${integrantes.length ? integrantes.map(esc).join('<br>') : 'Integrantes por completar'}</p>
+    <p>${esc(S.empresa.fecha)}</p>
+  </div>
+  <div class="hoja">
+    <h2>1. Direccionamiento estratégico</h2>
+    <h3>Misión</h3><p>${esc(d.mision) || '—'}</p>
+    <h3>Visión 2030</h3><p>${esc(d.vision) || '—'}</p>
+    <h3>Valores</h3>${lista(d.valores)}
+    <h3>Metas corporativas</h3>${lista(d.metas)}
+    <h3>Políticas</h3>${lista(d.politicas)}
+    <h3>Objetivos estratégicos</h3>
+    ${S.perspectivas.map(p => `<p><b>${esc(p.nombre)}:</b> ${esc(p.general)}</p><ul>${p.objetivos.map(o => `<li>${o.id}. ${esc(o.objetivo)} — <i>${esc(o.meta)}</i></li>`).join('')}</ul>`).join('')}
+  </div>
+  <div class="hoja">
+    <h2>2. Matriz DOFA y estrategias</h2>
+    <div class="dofa" style="grid-template-columns:1fr 1fr">
+      <div class="c F"><h4>Fortalezas</h4>${lista(D.F)}</div><div class="c D"><h4>Debilidades</h4>${lista(D.D)}</div>
+      <div class="c O"><h4>Oportunidades</h4>${lista(D.O)}</div><div class="c A"><h4>Amenazas</h4>${lista(D.A)}</div>
+      <div class="c cruce"><h4>Estrategias FO</h4>${lista(D.FO)}</div><div class="c cruce"><h4>Estrategias FA</h4>${lista(D.FA)}</div>
+      <div class="c cruce"><h4>Estrategias DO</h4>${lista(D.DO)}</div><div class="c cruce"><h4>Estrategias DA</h4>${lista(D.DA)}</div>
+    </div>
+  </div>
+  <div class="hoja">
+    <h2>3. Cuadro de mando</h2>
+    <div class="tabla-wrap"><table><thead><tr><th>Perspectiva</th><th class="num">Peso</th><th class="num">Resultado</th><th class="num">Aporte</th><th>Semáforo</th></tr></thead><tbody>
+      ${c.per.map(x => `<tr><td>${esc(x.p.nombre)}</td><td class="num">${fmt(x.peso,0)} %</td><td class="num">${fmt(x.res,2)}</td><td class="num">${fmt(x.aporte,2)}</td><td>${pill(x.sem)}</td></tr>`).join('')}
+      <tr class="total"><td>PUNTAJE GLOBAL</td><td class="num">100 %</td><td></td><td class="num">${fmt(c.global,2)}</td><td>${pill(c.sem)}</td></tr></tbody></table></div>
+    <h3 style="margin-top:14px">Detalle por indicador</h3>${tablaDetalle(c, 'todas')}
+  </div>
+  <div class="hoja">
+    <h2>4. Gráficas</h2>
+    ${img1 ? `<h3>Resultado por perspectiva</h3><img src="${img1}" alt="Gráfica de resultados por perspectiva">` : '<p class="ayuda">Gráficas no disponibles sin conexión.</p>'}
+    ${img2 ? `<h3>Cumplimiento por indicador</h3><img src="${img2}" alt="Gráfica de cumplimiento por indicador">` : ''}
+  </div>
+  <div class="hoja">
+    <h2>5. Hallazgos</h2>
+    <ul>${hallazgosAuto(c).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${String(S.hallazgos || '').trim() ? `<h3>Conclusiones del equipo</h3><p>${esc(S.hallazgos).replace(/\n/g, '<br>')}</p>` : ''}
+  </div>
+  <div class="hoja">
+    <h2>6. Plan de acción</h2>
+    <div class="tabla-wrap"><table><thead><tr><th>Objetivo</th><th>Iniciativa</th><th>Responsable</th><th class="num">Costo</th><th>Plazo</th><th>Resultado esperado</th></tr></thead><tbody>
+      ${S.plan.map(x => `<tr><td><b>${esc(x.objetivo)}</b> ${res[x.objetivo] ? pill(res[x.objetivo].sem) : ''}</td><td>${esc(x.iniciativa)}</td><td>${esc(x.responsable)}</td><td class="num">${pesos(x.costo)}</td><td>${esc(x.plazo)}</td><td>${esc(x.resultado)}</td></tr>`).join('')}
+      <tr class="total"><td colspan="3">TOTAL (presupuesto ${pesos(S.presupuesto)})</td><td class="num">${pesos(total)}</td><td colspan="2">${total <= parseNum(S.presupuesto) ? 'Dentro del presupuesto' : 'Supera el presupuesto'}</td></tr></tbody></table></div>
+    <p class="ayuda" style="margin-top:14px">Fuente: caso de estudio Lácteos Ribera Caribe S.A.S. (empresa ficticia con fines académicos). ${S.series.prueba && UI.periodo !== 'base' ? 'Las cifras mensuales de 2027 son datos de prueba.' : ''}</p>
+  </div>`;
+}
+
+/* =====================================================================
+   9. EXPORTAR / IMPORTAR
+   ===================================================================== */
+function exportarJson(){
+  descargar('bsc_lacteos_ribera_' + hoy() + '.json', JSON.stringify(S, null, 2), 'application/json');
+  toast('Archivo JSON descargado.');
+}
+function importarJson(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d || typeof d !== 'object' || !Array.isArray(d.perspectivas)) throw new Error('el archivo no tiene la estructura del BSC');
+      S = normalizar(d); guardar(); render(); toast('Datos importados correctamente.');
+    } catch(e){ toast('No se pudo importar: ' + e.message); }
+  };
+  r.readAsText(file);
+}
+function leerCsv(texto, nombre){
+  const lineas = texto.replace(/^﻿/, '').split(/\r?\n/);
+  const prueba = lineas.some(l => /^\s*#/.test(l) && /prueba/i.test(l));
+  const utiles = lineas.filter(l => l.trim() && !/^\s*#/.test(l));
+  if (utiles.length < 2) throw new Error('el archivo no tiene filas de datos');
+  const sep = utiles[0].includes(';') ? ';' : ',';
+  const cab = utiles[0].split(sep).map(s => s.trim().replace(/^"|"$/g, '').toUpperCase());
+  if (cab[0] !== 'MES') throw new Error('la primera columna debe llamarse «mes»');
+  const ids = todosObjetivos().map(({o}) => o.id);
+  const cols = cab.map((h, k) => ({h, k})).filter(x => ids.includes(x.h));
+  if (!cols.length) throw new Error('no hay columnas con códigos de indicador (F1…A3)');
+  const meses = [], valores = {}; let malos = 0;
+  cols.forEach(x => valores[x.h] = []);
+  utiles.slice(1).forEach(l => {
+    const cel = l.split(sep).map(s => s.trim().replace(/^"|"$/g, ''));
+    meses.push(cel[0]);
+    cols.forEach(x => {
+      const v = cel[x.k];
+      const n = sep === ';' ? parseNum(v) : (v === undefined || v === '' ? NaN : (/^-?\d+(\.\d+)?$/.test(v) ? Number(v) : parseNum(v)));
+      if (v !== undefined && v !== '' && !isFinite(n)) malos++;
+      valores[x.h].push(isFinite(n) ? n : null);
+    });
+  });
+  S.series = {origen: nombre, prueba, meses, valores};
+  return {meses: meses.length, ind: cols.length, malos};
+}
+function plantillaCsv(){
+  const ids = todosObjetivos().map(({o}) => o.id);
+  const txt = 'mes,' + ids.join(',') + '\n' + ['2027-01','2027-02','2027-03'].map(m => m + ',' + ids.map(() => '').join(',')).join('\n') + '\n';
+  descargar('plantilla_series_mensuales.csv', txt, 'text/csv');
+}
+function exportarExcel(){
+  if (typeof XLSX === 'undefined'){ toast('No se pudo cargar la librería de Excel (SheetJS). Revisa la conexión.'); return; }
+  const c = calcular();
+  const wb = XLSX.utils.book_new();
+  const hoja = (nombre, aoa, anchos) => { const ws = XLSX.utils.aoa_to_sheet(aoa); if (anchos) ws['!cols'] = anchos.map(w => ({wch:w})); XLSX.utils.book_append_sheet(wb, ws, nombre); };
+  const r2 = v => isFinite(v) ? Math.round(v * 100) / 100 : '';
+  hoja('Inicio', [[S.empresa.nombre], ['Balanced Scorecard 2027'], ['Grupo', S.empresa.grupo], ['Integrantes', String(S.empresa.integrantes || '').replace(/\n/g, '; ')], ['Fecha', S.empresa.fecha]], [22,60]);
+  hoja('Direccionamiento', [['Misión', S.direccionamiento.mision], ['Visión', S.direccionamiento.vision], [], ['Valores'], ...S.direccionamiento.valores.map(x => ['', x]), [], ['Metas'], ...S.direccionamiento.metas.map(x => ['', x]), [], ['Políticas'], ...S.direccionamiento.politicas.map(x => ['', x])], [16,110]);
+  const maxD = Math.max(...['F','D','O','A','FO','FA','DO','DA'].map(k => S.dofa[k].length));
+  hoja('DOFA', [['Fortalezas','Debilidades','Oportunidades','Amenazas','Estrategias FO','Estrategias FA','Estrategias DO','Estrategias DA'],
+    ...Array.from({length:maxD}, (_, i) => ['F','D','O','A','FO','FA','DO','DA'].map(k => S.dofa[k][i] || ''))], Array(8).fill(45));
+  const fa = S.financiera.anios;
+  hoja('Info Financiera', [['Concepto', ...fa], ...BAL.concat([['h','']], ERES).map(f => f[0] === 'h' ? [f[1]] : [f[2], ...[0,1,2].map(y => r2(fin(f[1], y)))])], [48,18,18,18]);
+  hoja('Indicadores financieros', [['Indicador','Fórmula', ...fa], ...IND_FIN.map(i => [i.n, i.f, ...[0,1,2].map(y => r2(i.c(y)))])], [34,44,12,12,12]);
+  hoja('Perspectivas', [['Perspectiva','Peso perspectiva','Id','Objetivo estratégico','Meta','Indicador','Unidad','Sentido','Ideal 2027','Actual 2026','% cumplimiento','Peso específico','Factor homogéneo','Verde desde','Amarillo desde','Semáforo'],
+    ...c.per.flatMap(x => x.objs.map(y => [x.p.nombre, r2(x.peso), y.o.id, y.o.objetivo, y.o.meta, y.o.indicador, y.o.unidad, y.o.sentido === 'menos' ? 'Menos es mejor' : 'Más es mejor', r2(parseNum(y.o.ideal)), r2(parseNum(y.o.actual)), r2(y.cumpl), r2(y.peso), r2(y.factor), r2(parseNum(y.o.verde)), r2(parseNum(y.o.amarillo)), SEM_TXT[y.sem]]))],
+    [22,10,5,34,40,30,8,14,10,10,12,10,12,10,10,10]);
+  hoja('Cuadro de Mando', [['Perspectiva','Peso','Resultado','Aporte ponderado','Semáforo'], ...c.per.map(x => [x.p.nombre, r2(x.peso), r2(x.res), r2(x.aporte), SEM_TXT[x.sem]]), ['PUNTAJE GLOBAL', 100, '', r2(c.global), SEM_TXT[c.sem]], [], ['Rango verde desde', parseNum(S.global.verde)], ['Rango amarillo desde', parseNum(S.global.amarillo)]], [28,10,12,16,12]);
+  hoja('Indicador de Gestion', [['Id','Indicador','Propósito','Objetivo estratégico','Meta','Fórmula','Frecuencia','Fuente','Responsable','Qué hace','Observaciones'],
+    ...todosObjetivos().map(({o}) => [o.id, o.indicador, o.ficha.proposito, o.objetivo, o.meta, o.ficha.formula, o.ficha.frecuencia, o.ficha.fuente, o.ficha.responsable, o.ficha.accion, o.ficha.observaciones])], [5,28,40,30,36,40,11,32,28,40,36]);
+  hoja('Tendencias', [['Id','Indicador','Sentido','2024','2025','2026'], ...todosObjetivos().map(({o}) => [o.id, o.indicador, o.sentido === 'menos' ? 'Menos es mejor' : 'Más es mejor', r2(parseNum(o.hist['2024'])), r2(parseNum(o.hist['2025'])), r2(parseNum(o.actual))])], [5,34,15,10,10,10]);
+  hoja('Causa Efecto', [['Causa','Efecto'], ...S.relaciones.map(([a, b]) => [a + ' ' + (buscarObj(a) ? buscarObj(a).o.objetivo : ''), b + ' ' + (buscarObj(b) ? buscarObj(b).o.objetivo : '')])], [50,50]);
+  hoja('Plan de Accion', [['Objetivo','Iniciativa','Responsable','Costo','Plazo','Resultado esperado'], ...S.plan.map(x => [x.objetivo, x.iniciativa, x.responsable, parseNum(x.costo) || 0, x.plazo, x.resultado]), ['TOTAL','','', S.plan.reduce((s, x) => s + (esNum(x.costo) ? parseNum(x.costo) : 0), 0)]], [9,60,26,14,16,46]);
+  if (S.series.meses.length){
+    const ids = todosObjetivos().map(({o}) => o.id);
+    hoja('Series mensuales', [[S.series.prueba ? 'DATOS DE PRUEBA: no son datos del caso' : 'Origen: ' + S.series.origen], ['mes', ...ids], ...S.series.meses.map((m, k) => [m, ...ids.map(id => (S.series.valores[id] || [])[k] ?? '')])]);
+  }
+  XLSX.writeFile(wb, 'BSC_LacteosRibera.xlsx');
+  toast('Archivo de Excel descargado.');
+}
+
+/* =====================================================================
+   10. NAVEGACIÓN, EVENTOS Y RENDER
+   ===================================================================== */
+const VISTAS = {portada:vPortada, dashboard:vDashboard, direccionamiento:vDireccionamiento, dofa:vDofa, financiera:vFinanciera,
+  perspectivas:vPerspectivas, cuadro:vCuadro, fichas:vFichas, tendencias:vTendencias, mapa:vMapa, plan:vPlan, datos:vDatos};
+const GRAFICAS = {dashboard:chartsDashboard, financiera:chartsFinanciera, tendencias:chartsTendencias};
+
+async function render(){
+  const sec = UI.sec;
+  $$('section.modulo').forEach(s => s.classList.toggle('visible', s.id === sec));
+  $$('nav.menu a').forEach(a => a.classList.toggle('activo', a.dataset.sec === sec));
+  Object.keys(charts).forEach(k => { charts[k].destroy(); delete charts[k]; });
+  const el = document.getElementById(sec);
+  if (sec === 'informe'){
+    el.innerHTML = '<p class="ayuda">Generando el informe…</p>';
+    el.innerHTML = await construirInforme();
+  } else {
+    el.innerHTML = VISTAS[sec]();
+    if (GRAFICAS[sec]) GRAFICAS[sec]();
+  }
+  pintarAlertas();
+}
+function irA(sec){
+  if (!VISTAS[sec] && sec !== 'informe') sec = 'portada';
+  UI.sec = sec;
+  if (location.hash !== '#' + sec) history.replaceState(null, '', '#' + sec);
+  $('#menu').classList.remove('abierto');
+  window.scrollTo(0, 0);
+  return render();
+}
+window.addEventListener('hashchange', () => irA(location.hash.slice(1)));
+
+/* Cambios en los campos: se guarda el dato, se valida y se vuelve a dibujar el módulo */
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.ui){ UI[el.dataset.ui] = el.value; render(); return; }
+  if (!el.dataset.path) return;
+  let v = el.value; const t = el.dataset.type;
+  if (t === 'num'){
+    const n = parseNum(v);
+    v = v.trim() === '' ? '' : (isFinite(n) ? n : v.trim());
+    if (v !== '' && !isFinite(n)) toast(`«${el.value}» no es un valor numérico.`);
+  } else if (t === 'lines') v = v.split('\n').map(s => s.trim()).filter(Boolean);
+  setPath(S, el.dataset.path, v);
+  guardar();
+  const activo = el.dataset.path;
+  setTimeout(async () => {
+    const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.path : null;
+    const y = window.scrollY;
+    await render();
+    window.scrollTo(0, y);
+    const f = foco && document.querySelector(`[data-path="${CSS.escape(foco)}"]`);
+    if (f && foco !== activo) f.focus();
+  }, 0);
+});
+
+document.addEventListener('click', async e => {
+  const go = e.target.closest('[data-tab-go]');
+  if (go){ UI.tab = go.dataset.tabGo; }
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const a = b.dataset.action;
+  switch (a){
+    case 'menu': $('#menu').classList.toggle('abierto'); break;
+    case 'alertas': pintarAlertas(); $('#panelAlertas').classList.toggle('abierto'); break;
+    case 'tab': UI.tab = b.dataset.tab; render(); break;
+    case 'filtrar': UI.filtro = UI.filtro === b.dataset.p ? 'todas' : b.dataset.p; render(); break;
+    case 'precargar': {
+      const hay = S.precargado || S.perspectivas.some(p => p.objetivos.some(o => String(o.objetivo).trim()));
+      if (hay && !confirm('Esto reemplaza los datos actuales por los del caso. ¿Continuar?')) return;
+      S = datosCaso(); guardar(); toast('Datos del caso precargados.'); irA(UI.sec === 'informe' ? 'dashboard' : UI.sec); break;
+    }
+    case 'informe': await irA('informe'); toast('Informe generado. Usa «Imprimir o guardar en PDF».'); break;
+    case 'imprimir': window.print(); break;
+    case 'exportJson': exportarJson(); break;
+    case 'importJson': $('#fileJson').click(); break;
+    case 'cargarCsv': $('#fileCsv').click(); break;
+    case 'plantillaCsv': plantillaCsv(); break;
+    case 'exportExcel': exportarExcel(); break;
+    case 'borrarSeries': if (confirm('¿Borrar las series mensuales?')){ S.series = {origen:'', prueba:false, meses:[], valores:{}}; UI.periodo = 'base'; guardar(); render(); } break;
+    case 'borrarTodo': if (confirm('¿Borrar todos los datos del BSC guardados en este navegador?')){ S = estadoVacio(); UI.periodo = 'base'; guardar(); irA('portada'); } break;
+    case 'addPlan': S.plan.push({objetivo:todosObjetivos()[0].o.id, iniciativa:'', responsable:'', costo:'', plazo:'', resultado:''}); guardar(); render(); break;
+    case 'delPlan': S.plan.splice(+b.dataset.i, 1); guardar(); render(); break;
+    case 'addRel': {
+      const de = $('#relDe').value, ha = $('#relA').value;
+      if (de === ha){ toast('Escoge dos objetivos distintos.'); return; }
+      if (S.relaciones.some(([x, y]) => x === de && y === ha)){ toast('Esa relación ya existe.'); return; }
+      S.relaciones.push([de, ha]); guardar(); render(); break;
+    }
+    case 'delRel': S.relaciones.splice(+b.dataset.i, 1); guardar(); render(); break;
+  }
+});
+$('#fileJson').addEventListener('change', e => { const f = e.target.files[0]; if (f) importarJson(f); e.target.value = ''; });
+$('#fileCsv').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const x = leerCsv(r.result, f.name); UI.periodo = 'base'; guardar(); render();
+      toast(`Se cargaron ${x.meses} meses de ${x.ind} indicadores${x.malos ? ` (${x.malos} valores no numéricos quedaron vacíos)` : ''}.`);
+    } catch(err){ toast('No se pudo leer el CSV: ' + err.message); }
+  };
+  r.readAsText(f); e.target.value = '';
+});
+
+irA(location.hash.slice(1) || 'portada');
+</script>
+</body>
+</html>
